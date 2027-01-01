@@ -1,0 +1,436 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ArrowIcon from '../components/ArrowIcon.astro';
+import CoverImage from '../components/CoverImage.astro';
+import Sticker from '../components/Sticker.astro';
+import Ticker from '../components/Ticker.astro';
+import ritrattoPhoto from '../assets/luna-sguardo.jpg';
+import azionePhoto from '../assets/luna-campo.jpg';
+import seiZampePhoto from '../assets/luna-bacio.jpg';
+import passeggiataPhoto from '../assets/irene-lago.jpg';
+import stkLunaPanchina from '../assets/stickers/luna-panchina.webp';
+import stkLunaMuso from '../assets/stickers/luna-muso.webp';
+import stkLunaPrato from '../assets/stickers/luna-prato.webp';
+import stkIreneLuna from '../assets/stickers/irene-luna.webp';
+import { AREA_SERVED } from '../lib/seo';
+import { SITE, SITE_NAME } from '../config';
+
+/* Gli shooting: quattro modi di fotografare un cane, poi come si svolge, le
+   regole sul set, il prezzo, le domande. Gli id dei servizi sono ancore
+   (/shooting#ritratto) e ?servizio=… preseleziona la voce del modulo. */
+
+const ticker = ['Ritratti', 'In azione', 'A sei zampe', 'Passeggiate', 'In Lombardia', 'Senza fretta'];
+
+const servizi = [
+  {
+    id: 'ritratto',
+    query: 'ritratto',
+    title: 'Ritratto',
+    photo: ritrattoPhoto,
+    alt: 'Ritratto di Luna su fondo scuro, con la luce su metà muso',
+    strong: 'Il tuo cane, e basta.',
+    body: 'Il muso, lo sguardo, quell’orecchio che va per conto suo. È la foto da stampare grande e appendere in salotto.',
+    tags: ['Cuccioli e adulti', 'Anche anziani'],
+    tagHot: 'Con le sue pause',
+    includes: [
+      'Scegliamo un posto tranquillo, meglio se lo conosce già',
+      'Niente “seduto” e “resta” all’infinito: aspetto che sia lui a guardarmi',
+      'Se si stanca, ci si ferma',
+    ],
+    cta: 'Prenota un ritratto',
+  },
+  {
+    id: 'in-azione',
+    query: 'in+azione',
+    title: 'In azione',
+    photo: azionePhoto,
+    alt: 'Luna corre in un campo di erba secca, con la lunghina rossa',
+    strong: 'Per chi non sta fermo neanche quando dorme.',
+    body: 'Corse, salti, rotolate nell’erba: lo seguo mentre fa quello che gli piace di più.',
+    tags: ['All’aperto', 'Corse e giochi'],
+    tagHot: 'Energia a volontà',
+    includes: [
+      'Tu porti il suo gioco preferito, io tengo il passo',
+      'Guinzaglio o lunghina dove servono: la sicurezza viene prima della foto',
+      'Acqua e pause all’ombra, soprattutto d’estate',
+    ],
+    cta: 'Prenota in azione',
+  },
+  {
+    id: 'a-sei-zampe',
+    query: 'a+sei+zampe',
+    title: 'A sei zampe',
+    photo: seiZampePhoto,
+    alt: 'Irene dà un bacio sulla testa a Luna, alla luce della finestra',
+    strong: 'Tu, lui e quello che c’è in mezzo.',
+    body: 'Una carezza, un gioco, un sonnellino sul divano: vi fotografo mentre state insieme, come fate tutti i giorni.',
+    tags: ['In due o in famiglia', 'Anche più cani'],
+    tagHot: 'Niente pose rigide',
+    includes: [
+      'Ti guido io: non serve essere fotogenici',
+      'Bambini, nonni, altri cani: chi è di famiglia è il benvenuto',
+      'Compleanno, Natale, l’arrivo di un cucciolo: ogni scusa è buona',
+    ],
+    cta: 'Prenota per voi',
+  },
+  {
+    id: 'passeggiata',
+    query: 'passeggiata',
+    title: 'Passeggiata fotografica',
+    photo: passeggiataPhoto,
+    alt: 'Irene e Luna sedute su un sentiero sopra il lago',
+    strong: 'Metà shooting, metà lezione di cane.',
+    body: 'Camminiamo insieme: io scatto e intanto ti racconto che cosa dicono le orecchie, la coda, il modo in cui annusa.',
+    tags: ['Foto', 'Linguaggio del cane'],
+    tagHot: 'Due in uno',
+    includes: [
+      'Un percorso adatto a lui: un sentiero, un parco, il lungolago',
+      'Chiedimi tutto quello che vuoi: ti rispondo da educatrice',
+      'Torni a casa con le foto e uno sguardo nuovo sul tuo cane',
+    ],
+    cta: 'Prenota una passeggiata',
+  },
+];
+
+// Come funziona: le card si impilano una sull'altra (data-stack).
+const ICON = 'fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"';
+const passi = [
+  {
+    tone: 'coral',
+    title: 'Mi racconti chi è',
+    body: 'Età, carattere, cosa gli piace e cosa lo mette a disagio. Se è timido, pauroso o una furia, meglio saperlo prima: ci organizziamo.',
+    icon: `<svg viewBox="0 0 64 64" ${ICON}><path d="M10 14h44v30H30L18 54V44h-8z"/><path d="M22 26h20M22 34h12"/></svg>`,
+  },
+  {
+    tone: 'teal',
+    title: 'Scegliamo il posto',
+    body: 'Casa tua, il parco di sempre, un sentiero. Un luogo dove lui sta bene, all’ora in cui c’è meno gente e più luce buona.',
+    icon: `<svg viewBox="0 0 64 64" ${ICON}><path d="M32 57S12 39 12 25a20 20 0 0 1 40 0c0 14-20 32-20 32z"/><circle cx="32" cy="25" r="7"/></svg>`,
+  },
+  {
+    tone: 'ink',
+    title: 'Prima annusa',
+    body: 'Quando arriviamo la macchina fotografica resta giù. Lui esplora, io lo guardo. Quando si rilassa, si comincia.',
+    icon: `<svg viewBox="0 0 64 64" ${ICON}><path d="M8 20h11l5-8h16l5 8h11v32H8z"/><circle cx="32" cy="35" r="10"/><path d="M12 8l40 50"/></svg>`,
+  },
+  {
+    tone: 'coral',
+    title: 'Ti consegno le foto',
+    body: 'Tengo solo gli scatti che lo raccontano, li sistemo e te li mando. Pochi e buoni, non trecento quasi uguali.',
+    icon: `<svg viewBox="0 0 64 64" ${ICON}><rect x="8" y="12" width="36" height="36" rx="3"/><path d="M20 54h33a3 3 0 0 0 3-3V20"/><path d="m8 40 11-11 10 10 6-6 9 9"/></svg>`,
+  },
+];
+
+const regole = [
+  {
+    tone: 'paper',
+    stamp: 'Sempre',
+    title: 'Decide lui',
+    body: 'Se viene da me, si scatta. Se si allontana, lo lascio andare. Un cane che può scegliere è un cane che si fida.',
+  },
+  {
+    tone: 'coral',
+    stamp: 'Mai',
+    title: 'Niente forzature',
+    body: 'Non lo metto in posa con le mani, non lo spavento per fargli alzare le orecchie, non lo tengo fermo per una foto.',
+  },
+  {
+    tone: 'ink',
+    stamp: 'Ovunque',
+    title: 'Prima la sicurezza',
+    body: 'Strade, caldo, acqua, altri cani: guardo tutto questo prima ancora di guardare nell’obiettivo.',
+  },
+];
+
+const domande = [
+  {
+    q: 'Il mio cane non sta fermo un secondo. Si può fare?',
+    a: 'Sì. Non gli chiedo di stare fermo: lo seguo. Per i più scatenati c’è lo shooting in azione, e tra una corsa e l’altra può arrivare anche il ritratto.',
+  },
+  {
+    q: 'È timido, o ha paura degli estranei.',
+    a: 'Dimmelo quando mi scrivi: ci aiuta a scegliere posto e tempi. Si parte da lontano, senza chiamarlo e senza fissarlo, e mi avvicino solo se è lui a volerlo. Se quel giorno non se la sente, ci fermiamo.',
+  },
+  {
+    q: 'Dove si fa lo shooting?',
+    a: 'In Lombardia, in un posto dove il tuo cane sta bene: a casa, in un parco che conosce, su un sentiero. Lo scegliamo insieme.',
+  },
+  {
+    q: 'Che cosa porto quel giorno?',
+    a: 'Il suo gioco preferito, qualche bocconcino che conosce già, acqua e il guinzaglio di tutti i giorni. Evita le novità dell’ultimo minuto: un collare o un cappottino mai provati possono dargli fastidio proprio lì.',
+  },
+  {
+    q: 'Deve stare senza guinzaglio?',
+    a: 'No. Dove è obbligatorio lo teniamo, e anche ogni volta che serve alla sua sicurezza. Nella foto può restare: Luna corre nel campo con la sua lunghina rossa, e a me piace così.',
+  },
+  {
+    q: 'E se piove?',
+    a: 'Ci sentiamo e spostiamo la data. A meno che al tuo cane la pioggia piaccia: in quel caso può venirne fuori qualcosa di bello.',
+  },
+  {
+    q: 'Le foto del mio cane finiscono online?',
+    a: 'Solo se mi dai il permesso. Altrimenti restano vostre e basta.',
+  },
+];
+
+// Dati strutturati: un servizio con il suo catalogo, in Lombardia.
+const serviceLd = {
+  '@type': 'Service',
+  '@id': `${SITE}/shooting#servizio`,
+  name: 'Shooting fotografici per cani',
+  serviceType: 'Fotografia di cani',
+  url: `${SITE}/shooting`,
+  provider: { '@id': `${SITE}/#business` },
+  areaServed: AREA_SERVED,
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Shooting per cani',
+    itemListElement: servizi.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: s.title, description: s.body, url: `${SITE}/shooting#${s.id}` },
+    })),
+  },
+};
+---
+<Base
+  active="shooting"
+  title={`Shooting per cani in Lombardia · ${SITE_NAME}`}
+  description="Ritratti, foto in azione, shooting con tutta la famiglia e passeggiate fotografiche in Lombardia, con Irene Bellapianta: fotografa ed educatrice cinofila APNEC."
+  ogTitle={`Shooting per cani in Lombardia · ${SITE_NAME}`}
+  ogDescription="Prima ascolto, poi scatto: quattro shooting con i tempi del tuo cane."
+  ogImage="/assets/og-shooting.jpg"
+  ogImageAlt="Luna corre in un campo di erba secca, con la lunghina rossa"
+  ogImageWidth={1200}
+  ogImageHeight={630}
+  jsonLd={serviceLd}
+>
+  <!-- HERO: il metodo in tre righe; Luna sdraiata esce dal disco corallo -->
+  <section class="a-hero" data-paw-trail data-sticky-from aria-labelledby="sh-title">
+    <div class="container a-hero-grid">
+      <div class="a-hero-copy">
+        <span class="eyebrow kicker-rule" data-intro style="--intro-d:0.05s;">Shooting per cani · Lombardia</span>
+        <h1 class="a-title intro-lines" id="sh-title">
+          <span class="line"><span class="a-title-dim">Prima</span></span>
+          <span class="line"><span>ascolto,</span></span>
+          <span class="line">
+            <span class="a-title-hl"
+              >poi scatto.<svg class="a-underline" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"
+                ><path d="M4 15c46-9 92-12 142-8s96 6 150-3" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" pathLength="1"
+                ></path></svg
+              ></span
+            >
+          </span>
+        </h1>
+        <p class="lead" data-intro style="--intro-d:0.65s;">
+          Un cane rilassato viene bene in foto. Uno a disagio, no. Da educatrice cinofila so
+          riconoscere la differenza, e lo shooting lo costruisco su di lui.
+        </p>
+        <div class="hm-ctas" data-intro style="--intro-d:0.8s;">
+          <a class="btn btn-lg" href="/contatti?servizio=shooting#scrivimi">
+            Prenota uno shooting <ArrowIcon size={16} />
+          </a>
+          <a class="btn btn-ghost-milk btn-lg" style="border-color:var(--milk-ink);" href="/portfolio">Guarda le foto</a>
+        </div>
+      </div>
+      <div class="a-hero-visual">
+        <div class="a-disc-wrap" data-speed="0.08">
+          <div class="a-disc">
+            <svg class="a-disc-ring" viewBox="0 0 200 200" data-spin aria-hidden="true">
+              <defs><path id="a-ring-path" d="M100 100m-84 0a84 84 0 1 1 168 0a84 84 0 1 1-168 0"></path></defs>
+              <circle cx="100" cy="100" r="74"></circle>
+              <text><textPath href="#a-ring-path" textLength="522" lengthAdjust="spacing">osservo · aspetto · scatto · ricomincio ·</textPath></text>
+            </svg>
+          </div>
+        </div>
+        <div class="a-stk-wrap" data-speed="-0.06" aria-hidden="true">
+          <Sticker src={stkLunaPanchina} width={560} eager class="a-hero-stk" />
+        </div>
+        <span class="a-hero-note" aria-hidden="true">quando vuoi tu</span>
+        <svg class="a-hero-arrow a-hero-arrow--up" viewBox="0 0 60 60" aria-hidden="true"
+          ><path d="M52 54C30 52 14 38 12 12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" pathLength="1"
+          ></path><path d="M4 22l8-12 11 9" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" pathLength="1"
+          ></path></svg
+        >
+        <svg class="a-hero-arrow a-hero-arrow--down" viewBox="0 0 120 80" aria-hidden="true"
+          ><path d="M8 8c6 26 26 42 60 46" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" pathLength="1"
+          ></path><path d="M55 42l14 12-15 11" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" pathLength="1"
+          ></path></svg
+        >
+      </div>
+    </div>
+  </section>
+
+  <Ticker items={ticker} tone="teal" tilt={1.1} direction="right" />
+
+  <!-- I QUATTRO SHOOTING -->
+  {
+    servizi.map((s, i) => (
+      <section class="section-tight sv-section" id={s.id}>
+        <div class="container">
+          <div class:list={['svc-block', i % 2 === 1 && 'flip']} data-reveal>
+            <div
+              class="svc-block-media parallax-cover"
+              style={s.photo.height > s.photo.width ? 'aspect-ratio:1 / 1.05; place-self:stretch; min-height:0;' : undefined}
+            >
+              <CoverImage src={s.photo} alt={s.alt} widths={[400, 800, 1060]} />
+            </div>
+            <div class="svc-block-body">
+              <span class="svc-num">Shooting {String(i + 1).padStart(2, '0')}</span>
+              <h2 class="svc-title">{s.title}</h2>
+              <p>
+                <strong>{s.strong}</strong> {s.body}
+              </p>
+              <div class="svc-tag-row">
+                {s.tags.map((t) => (
+                  <span class="pill">{t}</span>
+                ))}
+                <span class="pill pill-coral">{s.tagHot}</span>
+              </div>
+              <ul class="svc-includes">
+                {s.includes.map((v) => (
+                  <li>{v}</li>
+                ))}
+              </ul>
+              <div class="hero-cta-row" style="margin-top:6px;">
+                <a class="btn" href={`/contatti?servizio=${s.query}#scrivimi`}>
+                  {s.cta} <ArrowIcon size={15} />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        {i === 1 && <Sticker src={stkLunaMuso} width={150} rotate={-8} class="sv-peek sv-peek--r" data-float />}
+        {i === 2 && <Sticker src={stkLunaPrato} width={130} rotate={6} class="sv-peek sv-peek--l" data-float />}
+      </section>
+    ))
+  }
+
+  <!-- COME FUNZIONA: le card si impilano mentre scorri (data-stack) -->
+  <section class="section l-principles" id="come-funziona" aria-labelledby="cf-title">
+    <div class="container">
+      <div class="head-block">
+        <span class="eyebrow kicker-rule">Come funziona</span>
+        <h2 class="display-lg" id="cf-title">Quattro passi, <span class="script">al suo passo.</span></h2>
+      </div>
+      <div class="stack" data-stack>
+        {
+          passi.map((p, i) => (
+            <article class={`stack-card tone-${p.tone}`} data-stack-card style={`--i:${i}`}>
+              <span class="sc-n" aria-hidden="true">{i + 1}</span>
+              <div class="sc-body">
+                <span class="sc-icon" aria-hidden="true" set:html={p.icon} />
+                <h3>{p.title}</h3>
+                <p>{p.body}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- LE REGOLE: tre cartelli, tre timbri -->
+  <section class="section bg-plum a-rules" aria-labelledby="rg-title">
+    <div class="container">
+      <div class="head-block">
+        <span class="eyebrow kicker-rule">Il benessere prima di tutto</span>
+        <h2 class="display-lg" id="rg-title">Tre regole <span class="script">sul set.</span></h2>
+      </div>
+      <ol class="rules stagger" data-reveal>
+        {
+          regole.map((r, i) => (
+            <li class="rule-item">
+              <div class={`rule tone-${r.tone}`}>
+                <span class="rule-n" aria-hidden="true">{i + 1}</span>
+                <h3>{r.title}</h3>
+                <p>{r.body}</p>
+                <span class="rule-stamp" data-stamp={String(0.2 + i * 0.2)} aria-hidden="true">{r.stamp}</span>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- IL PREZZO: un foglio di appunti, con le cose da sapere evidenziate -->
+  <section class="section l-note-sec" aria-labelledby="pz-title">
+    <div class="container container-narrow">
+      <div class="l-note" data-reveal>
+        <span class="eyebrow kicker-rule">Senza sorprese</span>
+        <h2 class="display-md" id="pz-title">Quanto costa <span class="script">uno shooting?</span></h2>
+        <p>
+          Dipende da dove andiamo, da quanto tempo serve al tuo cane e da quante foto vuoi. Per questo
+          <mark class="hl" data-hl>ricevi un preventivo prima di fissare la data</mark>, scritto e completo.
+        </p>
+        <p>
+          Dentro ci trovi luogo, durata, numero di foto, formato e <strong>prezzo finale</strong>. Se ti
+          va bene, si parte.
+        </p>
+        <div class="l-note-foot">
+          <a class="btn" href="/contatti?servizio=shooting#scrivimi">Chiedi un preventivo <ArrowIcon size={15} /></a>
+          <span class="l-note-sign" aria-hidden="true">Irene</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOMANDE -->
+  <section class="section bg-paws" aria-labelledby="faq-title">
+    <div class="container hm-faq-grid">
+      <div class="hm-faq-head">
+        <div class="head-block">
+          <span class="eyebrow kicker-rule">Domande</span>
+          <h2 class="display-lg" id="faq-title">Prima di <span class="script">prenotare.</span></h2>
+        </div>
+        <p>Non trovi la tua? Scrivimi: ti rispondo io.</p>
+        <a class="btn btn-ghost" href="/contatti#scrivimi">Fammi una domanda</a>
+      </div>
+      <div class="faq">
+        {
+          domande.map((d) => (
+            <details class="faq-item" data-accordion>
+              <summary>
+                {d.q}
+                <span class="faq-ico" aria-hidden="true" />
+              </summary>
+              <div class="faq-a" data-accordion-body>
+                <div class="faq-a-in">
+                  <p>{d.a}</p>
+                </div>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="a-cta" data-sticky-until aria-labelledby="sh-cta-title">
+    <div class="container a-cta-inner">
+      <span class="eyebrow">Si comincia da qui</span>
+      <h2 class="a-cta-title" id="sh-cta-title" data-split="pop">
+        Allora, <span class="script">quando usciamo?</span>
+      </h2>
+      <p class="lead">
+        Dimmi com’è fatto il tuo cane e dove gli piace andare. Il resto lo organizziamo insieme.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-lg" href="/contatti?servizio=shooting#scrivimi">Prenota uno shooting <ArrowIcon size={16} /></a>
+        <a class="btn btn-ghost-milk btn-lg" href="/portfolio">Guarda il portfolio</a>
+      </div>
+    </div>
+    <div class="a-cta-peek" data-peek data-pet aria-hidden="true">
+      <Image src={stkIreneLuna} alt="" widths={[430, 860]} sizes="(min-width: 760px) 31vw, 72vw" loading="lazy" />
+    </div>
+  </section>
+
+  <a class="sticky-cta" href="/contatti?servizio=shooting#scrivimi" data-sticky-cta data-no-roll>
+    <span class="sticky-cta-dot" aria-hidden="true"></span>
+    <span class="sticky-cta-full">Prenota uno shooting</span>
+    <span class="sticky-cta-short">Prenota</span>
+    <ArrowIcon size={16} />
+  </a>
+</Base>

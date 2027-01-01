@@ -1,0 +1,335 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ArrowIcon from '../components/ArrowIcon.astro';
+import PhotoGrid from '../components/PhotoGrid.astro';
+import Sticker from '../components/Sticker.astro';
+import sguardoPhoto from '../assets/luna-sguardo.jpg';
+import stkLunaPrato from '../assets/stickers/luna-prato.webp';
+import stkLunaPanchina from '../assets/stickers/luna-panchina.webp';
+import stkLunaMuso from '../assets/stickers/luna-muso.webp';
+import { assetImage } from '../lib/images';
+import { dogPhotos } from '../components/portfolio';
+import { SITE_NAME } from '../config';
+
+/* Portfolio: prima le foto, poi le parole. Ordine: la striscia di Luna a
+   proporzioni intere → i cani dei clienti (src/assets/portfolio/, compare da
+   sola quando ci sono le foto) → un ritratto da guardare da vicino → tre foto
+   spiegate da educatrice → CTA. */
+
+// La striscia: le foto di Luna in src/assets/, ognuna con le sue proporzioni.
+const striscia = [
+  { name: 'luna-campo', caption: 'arrivo!', alt: 'Luna corre verso l’obiettivo in un campo di erba secca, con la lunghina rossa' },
+  { name: 'luna-prato', caption: 'sole in faccia', alt: 'Luna seduta nell’erba alta, bocca aperta e occhi socchiusi al sole' },
+  { name: 'luna-panchina', caption: 'posa da modella', alt: 'Luna sdraiata davanti a una panchina blu dipinta a fiori' },
+  { name: 'luna-natale', caption: 'c’è un regalo?', alt: 'Luna guarda in alto davanti all’albero di Natale illuminato' },
+  { name: 'luna-erba', caption: 'dimmi tutto', alt: 'Luna seduta sull’erba, orecchie dritte, guarda in camera' },
+  { name: 'luna-ritratto', caption: 'chi, io?', alt: 'Il muso di Luna da vicino, tra due calzini arancioni con la scritta Love Dogs' },
+  { name: 'luna-ciotola', caption: 'prima la pappa', alt: 'Una ciotola piena in primo piano e, dietro, Luna che aspetta' },
+]
+  .map((f) => ({ ...f, img: assetImage(f.name) }))
+  .filter((f): f is typeof f & { img: ImageMetadata } => Boolean(f.img));
+
+// I cani dei clienti: una cartella per categoria, vedi components/portfolio.ts.
+const clienti = dogPhotos();
+
+// La lente ingrandisce la stessa foto: serve una versione più grande.
+const sguardoGrande = await getImage({ src: sguardoPhoto, width: 2200, format: 'webp' });
+
+// Dietro lo scatto: cosa dice il corpo di Luna (solo quello che si vede nella foto).
+const letture = [
+  {
+    name: 'luna-prato',
+    alt: 'Luna seduta nell’erba alta, al sole',
+    badge: 'Relax',
+    title: 'Al sole, senza pensieri',
+    body: 'Occhi socchiusi, bocca morbida, nessuna fretta di andare via. Qui non c’è niente da chiederle: basta non rovinare il momento.',
+    facts: [
+      ['Bocca', 'aperta, morbida'],
+      ['Occhi', 'socchiusi'],
+      ['Mi dice', 'sto bene qui'],
+      ['Io', 'resto ferma'],
+    ],
+    position: '50% 40%',
+  },
+  {
+    name: 'luna-campo',
+    alt: 'Luna corre in un campo con la lunghina rossa',
+    badge: 'Via!',
+    title: 'Di corsa, verso l’obiettivo',
+    body: 'Corre, e si vede che le piace. La lunghina rossa resta nella foto: la sicurezza fa parte della scena.',
+    facts: [
+      ['Orecchie', 'dritte'],
+      ['Bocca', 'aperta'],
+      ['Mi dice', 'arrivo!'],
+      ['Io', 'le lascio spazio'],
+    ],
+    position: '56% 40%',
+  },
+  {
+    name: 'luna-natale',
+    alt: 'Luna guarda in alto davanti all’albero di Natale',
+    badge: 'Eh?',
+    title: 'Che cosa c’è lassù?',
+    body: 'Qualcosa fuori campo l’ha incuriosita. Lo sguardo più bello non è per forza quello verso l’obiettivo.',
+    facts: [
+      ['Orecchie', 'dritte, aperte'],
+      ['Sguardo', 'in alto, altrove'],
+      ['Mi dice', 'cos’è quello?'],
+      ['Io', 'non la richiamo'],
+    ],
+    position: '50% 45%',
+  },
+]
+  .map((l) => ({ ...l, img: assetImage(l.name) }))
+  .filter((l): l is typeof l & { img: ImageMetadata } => Boolean(l.img));
+
+const w = (img: ImageMetadata, list: number[]) => [...new Set(list.map((x) => Math.min(x, img.width)))];
+---
+<Base
+  active="portfolio"
+  title={`Portfolio: foto di cani · ${SITE_NAME}`}
+  description="Il portfolio di Irene Bellapianta, fotografa di cani in Lombardia: ritratti, corse e attese di Luna, la sua Australian Cattle Dog, lette da un’educatrice cinofila."
+  ogTitle={`Portfolio · ${SITE_NAME}`}
+  ogDescription="Luna corre. Luna guarda. Luna ha fame."
+  ogImage="/assets/og-portfolio.jpg"
+  ogImageAlt="Ritratto di Luna su fondo scuro, con la luce su metà muso"
+  ogImageWidth={1200}
+  ogImageHeight={630}
+>
+  <!-- HERO: tre righe che si leggono come tre scatti -->
+  <section class="l-hero" data-paw-trail data-sticky-from aria-labelledby="pf-title">
+    <div class="container l-hero-inner">
+      <span class="eyebrow kicker-rule" data-intro style="--intro-d:0.05s;">Portfolio</span>
+      <h1 class="l-title intro-lines" id="pf-title">
+        <span class="line"><span>Luna corre.</span></span>
+        <span class="line"><span>Luna guarda.</span></span>
+        <span class="line"><span>Luna <span class="l-title-hl">ha fame.</span></span></span>
+      </h1>
+      <div class="l-hero-row">
+        <p class="lead" data-intro style="--intro-d:0.6s;">
+          Comincio dalla mia modella di casa: Luna, Australian Cattle Dog. Nessuna posa da concorso,
+          solo lei com’è.
+        </p>
+        <div class="hm-ctas" data-intro style="--intro-d:0.75s;">
+          <a class="btn btn-lg" href="/contatti?servizio=shooting#scrivimi">
+            Prenota uno shooting <ArrowIcon size={16} />
+          </a>
+          <a class="btn btn-ghost-milk btn-lg" style="border-color:var(--milk-ink);" href="/shooting">Come funziona</a>
+        </div>
+      </div>
+    </div>
+    <!-- Da 110px sul telefono (accanto ai pulsanti, senza coprire il testo) a 250px da 900 in su. -->
+    <Sticker
+      src={stkLunaPrato}
+      width={250}
+      rotate={4}
+      eager
+      class="l-hero-andrea"
+      style="--w:clamp(110px, calc(85vw - 510px), 250px) !important;"
+      data-float
+    />
+  </section>
+
+  <!-- LA STRISCIA: le foto scorrono di lato mentre la sezione resta ferma
+       (data-hscroll). Su telefono si sfogliano con il dito. Nessun ritaglio:
+       l'altezza è una sola, la larghezza segue le proporzioni di ogni foto. -->
+  <section class="h-blog" data-hscroll aria-labelledby="st-title">
+    <div class="container h-blog-head">
+      <div class="head-block" style="max-width:none;">
+        <span class="eyebrow kicker-rule">La modella di casa</span>
+        <h2 class="display-lg" id="st-title">Sempre lei, <span class="script">mai uguale.</span></h2>
+      </div>
+    </div>
+    <div class="hs-viewport">
+      <div class="hs-track" data-hscroll-track style="--foto-h:clamp(230px, calc(100svh - 440px), 560px);">
+        {
+          striscia.map((f, i) => {
+            const ratio = f.img.width / f.img.height;
+            return (
+              <figure class="hs-item polaroid" style={`width:auto; align-self:center; rotate:${i % 2 ? 0.9 : -1.1}deg;`}>
+                <Image
+                  src={f.img}
+                  alt={f.alt}
+                  widths={w(f.img, [420, 840, 1200])}
+                  sizes={`(min-width: 900px) ${Math.round(460 * ratio)}px, 78vw`}
+                  loading="lazy"
+                  style={`width:min(78vw, calc(var(--foto-h) * ${ratio.toFixed(4)})); aspect-ratio:${f.img.width} / ${f.img.height};`}
+                />
+                <figcaption>{f.caption}</figcaption>
+              </figure>
+            );
+          })
+        }
+        <a class="hs-item hs-more" href="/contatti?servizio=shooting#scrivimi">
+          <span class="hs-more-n">+1</span>
+          <span class="hs-more-t">Qui ci sta bene il tuo cane.</span>
+          <span class="hs-more-cta">
+            Prenota uno shooting <ArrowIcon size={18} />
+          </span>
+        </a>
+      </div>
+    </div>
+    <div class="container" style="width:100%;">
+      <div class="hs-bar" data-hscroll-bar aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+
+  <!-- I CANI DEI CLIENTI: la sezione esiste solo se ci sono le foto -->
+  {
+    clienti.length > 0 && (
+      <section class="section bg-paws" aria-labelledby="cl-title">
+        <div class="container">
+          <div class="head-block" data-reveal>
+            <span class="eyebrow kicker-rule">Gli altri modelli</span>
+            <h2 class="display-lg" id="cl-title">
+              I vostri cani, <span class="script">le loro facce.</span>
+            </h2>
+          </div>
+          <PhotoGrid photos={clienti} />
+        </div>
+      </section>
+    )
+  }
+
+  <!-- DA VICINO: un ritratto grande, con la lente per chi ha il mouse -->
+  <section class="section bg-plum" aria-labelledby="lente-title">
+    <div class="container">
+      <div class="head-block">
+        <span class="eyebrow kicker-rule">Da vicino</span>
+        <h2 class="display-lg" id="lente-title">Avvicinati, <span class="script">non morde.</span></h2>
+        <p class="lead">
+          Fondo scuro, luce di lato, occhi color ambra. Un ritratto è questo: il tempo di guardarsi.
+        </p>
+      </div>
+      <div
+        class="tn-cover-frame"
+        data-lens={sguardoGrande.src}
+        style="border:var(--line); border-radius:var(--r-3); overflow:hidden; box-shadow:10px 10px 0 var(--plum-deep);"
+      >
+        <Image
+          src={sguardoPhoto}
+          alt="Ritratto di Luna: metà muso in luce, metà in ombra, occhi ambra puntati in camera"
+          widths={w(sguardoPhoto, [640, 1160, 2320])}
+          sizes="(min-width: 1200px) 1156px, 94vw"
+          loading="lazy"
+          style="display:block; width:100%; height:auto;"
+        />
+        <span class="lens-hint" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.4"></circle>
+            <path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path>
+          </svg>
+          Guardala da vicino
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIETRO LO SCATTO: tre foto lette da educatrice (carosello nativo) -->
+  <section class="hm-stories" id="dietro-lo-scatto" data-sv aria-labelledby="sv-title">
+    <div class="container hm-stories-head">
+      <div class="head-block">
+        <span class="eyebrow kicker-rule">Dietro lo scatto</span>
+        <h2 class="display-lg" id="sv-title">Leggo il cane, <span class="script">poi la luce.</span></h2>
+        <p class="lead">Tre foto con gli occhi di un’educatrice: che cosa dice Luna e che cosa faccio io.</p>
+      </div>
+      <div class="sv-nav" role="group" aria-label="Scorri le foto">
+        <button class="sv-arrow" type="button" data-sv-prev aria-label="Foto precedente">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M19 12H5m0 0 6-6m-6 6 6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </button>
+        <span class="sv-count" data-sv-count>1 / {letture.length}</span>
+        <button class="sv-arrow" type="button" data-sv-next aria-label="Foto successiva">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h14m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="sv-track" data-sv-track tabindex="0" role="region" aria-label="Tre foto di Luna spiegate">
+      {
+        letture.map((l, i) => (
+          <article class="sv-card">
+            <div class="sv-media">
+              <div class="sv-photo">
+                <Image
+                  src={l.img}
+                  alt={l.alt}
+                  widths={w(l.img, [480, 960])}
+                  sizes="(min-width: 900px) 480px, 86vw"
+                  loading="lazy"
+                  style={`object-position:${l.position};`}
+                />
+                <span class="sv-badge">
+                  <b>{l.badge}</b>
+                </span>
+              </div>
+            </div>
+            <div class="sv-body">
+              <h3>{l.title}</h3>
+              <p>{l.body}</p>
+              <dl class="sv-facts">
+                {l.facts.map(([dt, dd]) => (
+                  <div>
+                    <dt>{dt}</dt>
+                    <dd>{dd}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div class="sv-foot">
+                <span class="sv-dots" data-sv-dots aria-hidden="true">
+                  {letture.map((_, j) => (
+                    <i class:list={[{ on: j === i }]} />
+                  ))}
+                </span>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- LA REGOLA: una frase che si accende con lo scroll -->
+  <section class="a-proverb" aria-labelledby="pv-title">
+    <div class="container">
+      <h2 class="visually-hidden" id="pv-title">La mia regola</h2>
+      <blockquote class="pv">
+        <p class="pv-text" style="line-height:1.28;" data-scrub>
+          Una foto <mark class="pv-bad" data-hl="scrub" style="white-space:nowrap;">venuta male</mark> si rifà. La <mark class="pv-good" data-hl="scrub">fiducia</mark> di un cane, molto meno.
+        </p>
+        <cite class="pv-cite">la mia regola, sempre</cite>
+      </blockquote>
+    </div>
+    <Sticker src={stkLunaPanchina} width={168} rotate={-4} class="pv-dog" data-peek />
+  </section>
+
+  <!-- CTA -->
+  <section class="a-cta" data-sticky-until aria-labelledby="pf-cta-title">
+    <div class="container a-cta-inner">
+      <span class="eyebrow">Tocca a voi</span>
+      <h2 class="a-cta-title" id="pf-cta-title" data-split="pop">
+        Qui c’è posto <span class="script">anche per lui.</span>
+      </h2>
+      <p class="lead">
+        Scrivimi e raccontami il tuo cane. Le sue foto finiscono in questa pagina solo se lo vuoi tu.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-lg" href="/contatti?servizio=shooting#scrivimi">Prenota uno shooting <ArrowIcon size={16} /></a>
+        <a class="btn btn-ghost-milk btn-lg" href="/shooting">Scegli lo shooting</a>
+      </div>
+    </div>
+    <div class="a-cta-peek" style="width:clamp(185px, calc(60vw - 290px), min(31vw, 430px));" data-peek data-pet aria-hidden="true">
+      <Image src={stkLunaMuso} alt="" widths={[430, 638]} sizes="(min-width: 900px) 31vw, 185px" loading="lazy" />
+    </div>
+  </section>
+
+  <a class="sticky-cta" href="/contatti?servizio=shooting#scrivimi" data-sticky-cta data-no-roll>
+    <span class="sticky-cta-dot" aria-hidden="true"></span>
+    <span class="sticky-cta-full">Prenota uno shooting</span>
+    <span class="sticky-cta-short">Prenota</span>
+    <ArrowIcon size={16} />
+  </a>
+</Base>

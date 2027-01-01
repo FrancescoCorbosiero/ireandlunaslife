@@ -7,7 +7,7 @@ import { SITE, SITE_NAME, OWNER_NAME, EMAIL, PHONE, IG_URL, TIKTOK_URL, FACEBOOK
 import { publicImage } from './images';
 
 export const DEFAULT_DESCRIPTION =
-  'Irene Bellapianta, educatrice cinofila certificata APNEC: educazione, alimentazione su misura e dog-sitting, con Luna sempre al fianco.';
+  'Irene Bellapianta, fotografa di cani in Lombardia ed educatrice cinofila certificata APNEC: shooting, birdwatching e consulenze, con Luna sempre al fianco.';
 /** Carica og-home.jpg (1200×630) in public/assets per un'anteprima social
     dedicata; finché manca si usa il logo. */
 export const DEFAULT_OG_IMAGE = publicImage('og-home') ?? '/assets/logo.jpg';
@@ -25,6 +25,8 @@ export function absoluteUrl(path: string): string {
 }
 
 const SAME_AS = [IG_URL, TIKTOK_URL, FACEBOOK_URL, TEAM_BRANCO_URL];
+/** Dove lavora Irene: vale per l'attività e per i singoli servizi. */
+export const AREA_SERVED = { '@type': 'AdministrativeArea', name: 'Lombardia' };
 
 /** Grafo base presente su ogni pagina: WebSite + Person + LocalBusiness. */
 export function siteGraph(): Record<string, unknown>[] {
@@ -41,7 +43,7 @@ export function siteGraph(): Record<string, unknown>[] {
       '@type': 'Person',
       '@id': `${SITE}/#irene`,
       name: OWNER_NAME,
-      jobTitle: 'Educatrice cinofila certificata APNEC',
+      jobTitle: ['Fotografa di cani', 'Educatrice cinofila certificata APNEC'],
       url: SITE,
       image: absoluteUrl('/assets/chi-sono.jpg'),
       sameAs: SAME_AS,
@@ -55,10 +57,18 @@ export function siteGraph(): Record<string, unknown>[] {
       url: SITE,
       email: EMAIL,
       ...(PHONE ? { telephone: PHONE } : {}),
-      areaServed: 'IT',
+      areaServed: AREA_SERVED,
       founder: { '@id': `${SITE}/#irene` },
       sameAs: SAME_AS,
-      knowsAbout: ['Educazione cinofila', 'Alimentazione del cane', 'Relazione cane-proprietario', 'Dog-sitting'],
+      knowsAbout: [
+        'Fotografia di cani',
+        'Birdwatching',
+        'Fotografia naturalistica',
+        'Educazione cinofila',
+        'Alimentazione del cane',
+        'Relazione cane-proprietario',
+        'Dog-sitting',
+      ],
     },
   ];
 }

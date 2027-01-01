@@ -1,0 +1,56 @@
+---
+// Griglia di foto a colonne: ogni foto tiene le sue proporzioni (niente
+// ritagli) e si apre grande in un'altra scheda. Con più categorie compaiono
+// i filtri: sono gli stessi del blog (data-blog-* in scripts/site.ts).
+import { Image, getImage } from 'astro:assets';
+import type { GalleryPhoto } from './portfolio';
+
+interface Props {
+  photos: GalleryPhoto[];
+}
+const { photos } = Astro.props;
+const categories = [...new Set(photos.map((p) => p.category))];
+const items = await Promise.all(
+  photos.map(async (p) => ({
+    ...p,
+    large: (await getImage({ src: p.img, width: Math.min(2000, p.img.width), format: 'webp' })).src,
+  }))
+);
+---
+{
+  categories.length > 1 && (
+    <div class="blog-filters" data-blog-filters role="group" aria-label="Filtra le foto per categoria" data-reveal>
+      <button class="chip is-active" type="button" data-cat="*" aria-pressed="true">
+        Tutte
+      </button>
+      {categories.map((c) => (
+        <button class="chip" type="button" data-cat={c} aria-pressed="false">
+          {c}
+        </button>
+      ))}
+    </div>
+  )
+}
+<div class="stagger" style="columns:300px 3; column-gap:22px;" data-blog-grid data-reveal>
+  {
+    items.map((p) => (
+      <figure class="card" data-cat={p.category} style="margin:0 0 22px; break-inside:avoid;">
+        <a href={p.large} target="_blank" rel="noopener" aria-label={`Apri la foto grande: ${p.alt}`}>
+          <Image
+            src={p.img}
+            alt={p.alt}
+            widths={[...new Set([400, 800].map((x) => Math.min(x, p.img.width)))]}
+            sizes="(min-width: 1000px) 370px, (min-width: 660px) 50vw, 92vw"
+            loading="lazy"
+            style="width:100%; height:auto;"
+          />
+        </a>
+        {p.caption && (
+          <figcaption class="card-meta" style="padding:14px 18px 16px;">
+            {p.caption}
+          </figcaption>
+        )}
+      </figure>
+    ))
+  }
+</div>

@@ -1,0 +1,372 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ArrowIcon from '../components/ArrowIcon.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import PhotoGrid from '../components/PhotoGrid.astro';
+import Sticker from '../components/Sticker.astro';
+import Ticker from '../components/Ticker.astro';
+import canneto from '../assets/illustrazioni/canneto.svg';
+import stkMartinPescatore from '../assets/stickers/martin-pescatore.svg';
+import { assetImage } from '../lib/images';
+import { birdPhotos } from '../components/portfolio';
+import { IG_HANDLE, IG_URL, SITE_NAME } from '../config';
+
+/* Birdwatching: contenuti, non un servizio. Finché non ci sono foto di
+   uccelli la pagina usa le illustrazioni (canneto e martin pescatore); poi:
+   - src/assets/birdwatching.jpg sostituisce il canneto nell'hero;
+   - le foto in src/assets/portfolio/birdwatching/ aprono la galleria. */
+const heroPhoto = assetImage('birdwatching');
+const foto = birdPhotos();
+
+const GUIDA = '/blog/birdwatching-in-lombardia-da-dove-cominciare';
+const CON_IL_CANE = '/blog/birdwatching-con-il-cane';
+
+const articoli = (await getCollection('articoli'))
+  .filter((a) => a.data.status === 'published' && a.data.category === 'Birdwatching')
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const ticker = ['Airone cenerino', 'Martin pescatore', 'Svasso maggiore', 'Gruccione', 'Garzetta', 'Pettirosso', 'Zitti!'];
+
+const ICON = 'fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"';
+// Le stagioni: una card per stagione, scorrono di lato (data-hscroll).
+const stagioni = [
+  {
+    quando: 'Inverno',
+    title: 'I laghi si riempiono',
+    body: 'Svassi, morette e moriglioni passano il freddo sull’acqua. In giardino ci sono pettirossi, cince e merli: per iniziare basta una finestra.',
+    icon: `<svg viewBox="0 0 64 64" ${ICON}><path d="M32 6v52M9.5 19l45 26M54.5 19l-45 26"/><path d="m25 11 7 7 7-7M25 53l7-7 7 7M11 29l9.5-2.5L18 17M53 35l-9.5 2.5L46 47M53 29l-9.5-2.5L46 17M11 35l9.5 2.5L18 47"/></svg>`,
+  },
+  {
+    quando: 'Primavera',
+    title: 'Tempo di nidi',
+    body: 'Gli aironi cenerini cominciano già a fine febbraio, gli altri li seguono. È la stagione in cui si sta più lontani, non più vicini.',
+    icon: `<svg viewBox="0 0 64 64" ${ICON}><path d="M6 34h52c-2 14-12 22-26 22S8 48 6 34z"/><path d="M14 42c12 4 24 4 36 0"/><path d="M17 34c0-9 3-15 7-15s7 6 7 15M33 34c0-10 3-17 8-17s8 7 8 17"/></svg>`,
+  },
+  {
+    quando: 'Estate',
+    title: 'Il più colorato',
+    body: 'I gruccioni scavano il nido nelle pareti di terra e sabbia, spesso vicino ai fiumi. Meglio all’alba: fa fresco e c’è più movimento.',
+    icon: `<svg viewBox="0 0 64 64" ${ICON}><circle cx="32" cy="32" r="12"/><path d="M32 6v7M32 51v7M6 32h7M51 32h7M13.6 13.6l5 5M45.4 45.4l5 5M50.4 13.6l-5 5M18.6 45.4l-5 5"/></svg>`,
+  },
+  {
+    quando: 'Autunno',
+    title: 'Si parte',
+    body: 'Da fine agosto passano i rapaci in migrazione, a ottobre gli uccelli più piccoli. Un punto alto, un binocolo e si guarda il cielo.',
+    icon: `<svg viewBox="0 0 64 64" ${ICON}><path d="M4 22q8-9 14 1q7-9 15-2M30 38q9-10 15 1q8-10 16-2M12 50q6-7 11 1q6-7 12-1"/></svg>`,
+  },
+];
+
+const regole = [
+  {
+    tone: 'paper',
+    stamp: 'Sempre',
+    title: 'La distanza la decide lui',
+    body: 'Se smette di mangiare, alza la testa o si sposta, sei troppo vicino. Un passo indietro, e si usa lo zoom.',
+  },
+  {
+    tone: 'coral',
+    stamp: 'Segreto',
+    title: 'I nidi restano segreti',
+    body: 'Non ci si avvicina, non si sposta un ramo per la foto e non si scrive in giro dove sono.',
+  },
+  {
+    tone: 'ink',
+    stamp: 'Mai',
+    title: 'Niente richiami',
+    body: 'Il canto registrato lo farebbe arrivare, ma gli ruba tempo ed energie proprio quando gli servono. La foto può aspettare.',
+  },
+];
+
+// Posti da cui cominciare: solo luoghi noti e pubblici, mai i siti dei nidi.
+const posti = [
+  {
+    zona: 'BS',
+    nome: 'Torbiere del Sebino',
+    nota: 'Specchi d’acqua e canneti a sud del lago d’Iseo',
+  },
+  {
+    zona: 'VA',
+    nome: 'Palude Brabbia',
+    nota: 'La riserva gestita dalla LIPU a Inarzo, tra i laghi del Varesotto',
+  },
+  {
+    zona: 'CO · SO',
+    nome: 'Pian di Spagna e lago di Mezzola',
+    nota: 'La zona umida dove l’Adda entra nel lago di Como',
+  },
+  {
+    zona: 'PV',
+    nome: 'Lomellina',
+    nota: 'Gli aironi tra le risaie. Le colonie dei nidi si guardano solo da lontano',
+  },
+  {
+    zona: 'MB',
+    nome: 'Oasi LIPU di Cesano Maderno',
+    nota: 'Natura a due passi dalla città, con i capanni per osservare',
+  },
+].map((p) => ({
+  ...p,
+  mappa: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.nome}, Lombardia`)}`,
+}));
+const w = (img: ImageMetadata, list: number[]) => [...new Set(list.map((x) => Math.min(x, img.width)))];
+---
+<Base
+  active="birdwatching"
+  title={`Birdwatching in Lombardia · ${SITE_NAME}`}
+  description="Birdwatching e fotografia di uccelli in Lombardia: cosa guardare in ogni stagione, da quali posti cominciare e tre regole per non disturbare. Con Irene Bellapianta."
+  ogTitle={`Birdwatching in Lombardia · ${SITE_NAME}`}
+  ogDescription="Stagioni, posti e regole per cominciare a guardare in su."
+  ogImage="/assets/og-birdwatching.jpg"
+  ogImageAlt="Illustrazione: un martin pescatore su un ramo, davanti a un canneto al tramonto"
+  ogImageWidth={1200}
+  ogImageHeight={630}
+>
+  <!-- HERO: stessa scena della home, in prugna: il canneto nel disco e il
+       martin pescatore che ne esce. -->
+  <section class="hm-hero hm-hero--lagoon hm-hero--plum" aria-labelledby="bw-title">
+    <div class="container hm-hero-grid">
+      <div class="hm-hero-copy">
+        <span class="eyebrow kicker-rule" data-intro style="--intro-d:0.05s;">Birdwatching · Lombardia</span>
+        <h1 class="hm-title intro-lines" id="bw-title">
+          <span class="line"><span>Naso</span></span>
+          <span class="line">
+            <span class="hm-title-hl"
+              >all’insù.<svg class="hm-underline" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"
+                ><path d="M4 15c46-9 92-12 142-8s96 6 150-3" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" pathLength="1"
+                ></path></svg
+              ></span
+            >
+          </span>
+        </h1>
+        <p class="lead hm-lead" data-intro style="--intro-d:0.65s;">
+          Con gli uccelli vale la regola che uso con i cani: osservare, aspettare, non disturbare. Qui
+          raccolgo {foto.length > 0 ? 'foto, appunti' : 'appunti'} e consigli per cominciare.
+        </p>
+        <div class="hm-ctas" data-intro style="--intro-d:0.8s;">
+          <a class="btn btn-lg" href={GUIDA}>Da dove comincio? <ArrowIcon size={16} /></a>
+          <a class="btn btn-ghost btn-lg" href="#stagioni">Le quattro stagioni</a>
+        </div>
+        <ul class="hm-facts" data-intro style="--intro-d:0.95s;">
+          <li>Un binocolo</li>
+          <li>Tanta pazienza</li>
+          <li>Zero richiami</li>
+        </ul>
+      </div>
+
+      <div class="hm-hero-visual">
+        <div class="hm-disc-wrap" data-speed="0.08">
+          <div class="hm-disc">
+            <div class="hm-disc-photo">
+              {
+                heroPhoto ? (
+                  <Image
+                    src={heroPhoto}
+                    alt="Uno degli uccelli fotografati da Irene"
+                    widths={w(heroPhoto, [540, 810, 1200])}
+                    sizes="(min-width: 900px) 580px, 100vw"
+                    loading="eager"
+                    fetchpriority="high"
+                    style="object-position:50% 50%;"
+                  />
+                ) : (
+                  <img src={canneto.src} alt="" width="800" height="800" loading="eager" decoding="async" style="object-position:50% 50%;" />
+                )
+              }
+            </div>
+            <svg class="hm-disc-ring" viewBox="0 0 200 200" data-spin aria-hidden="true">
+              <defs><path id="hm-ring-path" d="M100 100m-87 0a87 87 0 1 1 174 0a87 87 0 1 1-174 0"></path></defs>
+              <text><textPath href="#hm-ring-path" textLength="540" lengthAdjust="spacing">aironi · svassi · gruccioni · pettirossi ·</textPath></text>
+            </svg>
+          </div>
+        </div>
+        <div class="hm-stk-wrap" data-speed="-0.06" aria-hidden="true">
+          <Sticker src={stkMartinPescatore} width={300} rotate={-4} eager class="hm-hero-stk" />
+        </div>
+        <span class="hm-stamp" aria-hidden="true">Shhh!</span>
+        <span class="hm-note" aria-hidden="true">zitti, che arriva!</span>
+        <svg class="hm-arrow" viewBox="0 0 90 110" aria-hidden="true"
+          ><path d="M10 6c34 6 58 34 62 88" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" pathLength="1"
+          ></path><path d="M58 82l14 14 10-17" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" pathLength="1"
+          ></path></svg
+        >
+      </div>
+    </div>
+  </section>
+
+  <Ticker items={ticker} tone="teal" tilt={-1.2} />
+
+  <!-- IL PONTE CON I CANI: la frase si accende con lo scroll -->
+  <section class="a-proverb" aria-labelledby="pn-title">
+    <div class="container">
+      <h2 class="visually-hidden" id="pn-title">Che cosa c’entrano i cani</h2>
+      <blockquote class="pv">
+        <p class="pv-text" style="line-height:1.28;" data-scrub>
+          Un cane te lo dice, quando sei <mark class="pv-bad" data-hl="scrub" style="white-space:nowrap;">troppo vicino.</mark> Un uccello pure: <mark class="pv-good" data-hl="scrub" style="white-space:nowrap;">vola via.</mark>
+        </p>
+        <cite class="pv-cite">ecco cosa c’entrano i cani</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- LA GALLERIA: compare quando ci sono le foto in portfolio/birdwatching -->
+  {
+    foto.length > 0 && (
+      <section class="section bg-paws" aria-labelledby="gl-title">
+        <div class="container">
+          <div class="head-block" data-reveal>
+            <span class="eyebrow kicker-rule">Le foto</span>
+            <h2 class="display-lg" id="gl-title">
+              Visti <span class="script">da lontano.</span>
+            </h2>
+          </div>
+          <PhotoGrid photos={foto} />
+        </div>
+      </section>
+    )
+  }
+
+  <!-- LE STAGIONI: quattro card che scorrono di lato (data-hscroll) -->
+  <section class="h-blog" id="stagioni" data-hscroll aria-labelledby="sg-title">
+    <div class="container h-blog-head">
+      <div class="head-block" style="max-width:none;">
+        <span class="eyebrow kicker-rule">Le stagioni</span>
+        <h2 class="display-lg" id="sg-title">C’è sempre <span class="script">qualcuno in volo.</span></h2>
+      </div>
+      <a class="btn btn-ghost" href={GUIDA}>Leggi la guida <ArrowIcon size={15} /></a>
+    </div>
+    <div class="hs-viewport">
+      <div class="hs-track" data-hscroll-track>
+        {
+          stagioni.map((s, i) => (
+            <div class="hs-item" style="width:min(84vw, 520px);">
+              <article class={`flex-card tone-${i % 2 ? 'teal' : 'paper'}`} style={`width:100%; rotate:${i % 2 ? 0.8 : -0.8}deg;`}>
+                <span class="flex-icon" aria-hidden="true" set:html={s.icon} />
+                <span class="eyebrow" style="align-self:flex-start;">{s.quando}</span>
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
+              </article>
+            </div>
+          ))
+        }
+        <a class="hs-item hs-more" href={GUIDA}>
+          <span class="hs-more-n">1°</span>
+          <span class="hs-more-t">passo: dove andare e cosa portare.</span>
+          <span class="hs-more-cta">
+            Leggi la guida <ArrowIcon size={18} />
+          </span>
+        </a>
+      </div>
+    </div>
+    <div class="container" style="width:100%;">
+      <div class="hs-bar" data-hscroll-bar aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+
+  <!-- LE REGOLE: le stesse del set, in natura -->
+  <section class="section bg-deep a-rules" aria-labelledby="rn-title">
+    <div class="container">
+      <div class="head-block">
+        <span class="eyebrow kicker-rule">In punta di piedi</span>
+        <h2 class="display-lg" id="rn-title">Tre regole <span class="script">in natura.</span></h2>
+      </div>
+      <ol class="rules stagger" data-reveal>
+        {
+          regole.map((r, i) => (
+            <li class="rule-item">
+              <div class={`rule tone-${r.tone}`}>
+                <span class="rule-n" aria-hidden="true">{i + 1}</span>
+                <h3>{r.title}</h3>
+                <p>{r.body}</p>
+                <span class="rule-stamp" data-stamp={String(0.2 + i * 0.2)} aria-hidden="true">{r.stamp}</span>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- I POSTI: luoghi pubblici da cui cominciare -->
+  <section class="section" id="dove" aria-labelledby="ps-title">
+    <div class="container">
+      <div class="head-block" data-reveal>
+        <span class="eyebrow kicker-rule">Dove</span>
+        <h2 class="display-lg" id="ps-title">Cinque posti <span class="script">per cominciare.</span></h2>
+        <p class="lead">Prima di partire controlla orari, biglietti e regole di ogni riserva: cambiano, anche per i cani.</p>
+      </div>
+      <div class="event-list" data-reveal>
+        {
+          posti.map((p) => (
+            <div class="event-row">
+              <span class="er-date">{p.zona}</span>
+              <span class="er-title">
+                {p.nome}
+                <small>{p.nota}</small>
+              </span>
+              <a class="text-link" href={p.mappa} target="_blank" rel="noopener" aria-label={`Apri ${p.nome} sulla mappa`}>
+                Mappa <ArrowIcon size={14} />
+              </a>
+            </div>
+          ))
+        }
+      </div>
+      <p class="doors-more" data-reveal>
+        Vuoi portare anche il cane?
+        <a class="text-link" href={CON_IL_CANE}>Leggi prima questo <ArrowIcon size={14} /></a>
+      </p>
+    </div>
+  </section>
+
+  <!-- GLI ARTICOLI -->
+  {
+    articoli.length > 0 && (
+      <section class="section-tight bg-paws" aria-labelledby="ab-title">
+        <div class="container">
+          <div class="section-head-row" data-reveal>
+            <div class="head-block" style="margin-bottom:0;">
+              <span class="eyebrow kicker-rule">Dal blog</span>
+              <h2 class="display-md" id="ab-title">Appunti di <span class="script">campo.</span></h2>
+            </div>
+            <a class="btn btn-ghost" href="/blog?cat=Birdwatching">
+              Tutti gli articoli <ArrowIcon size={15} />
+            </a>
+          </div>
+          <div class:list={['card-grid stagger', articoli.length > 2 && 'cols-3']} data-reveal data-delay="1">
+            {articoli.map((a) => (
+              <ArticleCard entry={a} />
+            ))}
+          </div>
+          <p class="field-hint" style="margin-top:20px;">
+            Ci trovi anche su Instagram:{' '}
+            <a class="text-link" href={IG_URL} target="_blank" rel="noopener">
+              {IG_HANDLE}
+            </a>
+          </p>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- CTA: dal canneto al cane -->
+  <section class="a-cta" aria-labelledby="bw-cta-title">
+    <div class="container a-cta-inner">
+      <span class="eyebrow">E il tuo cane?</span>
+      <h2 class="a-cta-title" id="bw-cta-title" data-split="pop">
+        Stessa <span class="script">pazienza.</span>
+      </h2>
+      <p class="lead">
+        Chi sa aspettare un airone sa aspettare anche un cane timido. Gli shooting funzionano così:
+        senza fretta, e alla distanza giusta.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-lg" href="/shooting">Scopri gli shooting <ArrowIcon size={16} /></a>
+        <a class="btn btn-ghost-milk btn-lg" href="/portfolio">Guarda le foto</a>
+      </div>
+    </div>
+    <div class="a-cta-peek" data-peek data-pet aria-hidden="true">
+      <img src={stkMartinPescatore.src} alt="" width="918" height="840" loading="lazy" decoding="async" />
+    </div>
+  </section>
+</Base>

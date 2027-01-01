@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 56 612 560" width="918" height="840">
+  <!-- Martin pescatore: illustrazione vettoriale nello stile degli sticker (bordo bianco fustellato). -->
+  <defs>
+    <path id="ramo" d="M58 512C170 486 300 500 420 484C470 477 520 470 556 452"/>
+    <path id="foglia" d="M470 476C486 430 528 412 566 418C560 458 520 486 470 476Z"/>
+    <path id="coda" d="M404 440L452 556Q434 574 410 564L362 462Z"/>
+    <path id="ventre" d="M214 250C186 318 196 412 262 462C318 500 392 482 424 412C452 340 430 262 372 214Z"/>
+    <path id="testa" d="M176 168C180 102 238 62 304 72C370 82 410 136 402 204C394 262 340 292 278 284C214 276 172 228 176 168Z"/>
+    <path id="becco" d="M196 142L18 196Q12 202 20 206L204 216Z"/>
+    <path id="ala" d="M356 212C424 232 470 310 468 404C467 446 452 476 432 486C380 470 320 408 314 326C311 276 326 232 356 212Z"/>
+    <path id="zampe" d="M268 462v34m-16 4h34M326 470v22m-17 5h36"/>
+  </defs>
+  <g fill="#fff" stroke="#fff" stroke-width="30" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#ramo" fill="none" stroke-width="52"/>
+    <use href="#foglia"/><use href="#coda"/><use href="#ventre"/><use href="#testa"/><use href="#becco"/><use href="#ala"/>
+  </g>
+  <use href="#ramo" fill="none" stroke="#4a2747" stroke-width="22" stroke-linecap="round"/>
+  <path d="M90 503C170 486 300 499 420 482" fill="none" stroke="#7a4a74" stroke-width="5" stroke-linecap="round"/>
+  <use href="#foglia" fill="#ffc43d"/>
+  <path d="M478 472C506 456 530 440 556 424" fill="none" stroke="#211a1c" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>
+  <use href="#coda" fill="#145a5c"/>
+  <use href="#ventre" fill="#ff7d68"/>
+  <path d="M214 250C186 318 196 412 262 462C236 400 236 320 262 268Z" fill="#ffc6b8" fill-opacity=".55"/>
+  <use href="#zampe" fill="none" stroke="#db4734" stroke-width="12" stroke-linecap="round"/>
+  <use href="#testa" fill="#2f9c9a"/>
+  <!-- gola e collare bianchi, guancia arancio -->
+  <path d="M192 222C216 268 262 290 308 284C300 258 262 240 192 222Z" fill="#fff5ec"/>
+  <path d="M344 206C372 196 396 204 401 212C396 246 372 272 344 280C330 258 330 224 344 206Z" fill="#fff5ec"/>
+  <path d="M196 196C244 184 306 178 348 202C336 232 300 246 262 240C232 234 208 218 196 196Z" fill="#ff7d68"/>
+  <!-- ala -->
+  <use href="#ala" fill="#145a5c"/>
+  <path d="M356 212C424 232 470 310 468 404C440 350 392 300 322 272C328 242 340 222 356 212Z" fill="#2f9c9a"/>
+  <path d="M344 372C372 420 404 452 438 476M338 330C372 384 418 424 458 444" fill="none" stroke="#2f9c9a" stroke-width="7" stroke-linecap="round"/>
+  <g fill="#8fd3cd">
+    <circle cx="352" cy="246" r="6"/><circle cx="378" cy="258" r="6"/><circle cx="366" cy="278" r="5.5"/><circle cx="400" cy="284" r="6"/><circle cx="424" cy="312" r="6"/><circle cx="396" cy="308" r="5"/><circle cx="440" cy="344" r="5.5"/>
+    <circle cx="246" cy="104" r="5.5"/><circle cx="276" cy="92" r="5.5"/><circle cx="308" cy="94" r="5.5"/><circle cx="338" cy="108" r="5.5"/><circle cx="262" cy="122" r="5"/><circle cx="294" cy="116" r="5"/><circle cx="326" cy="128" r="5"/><circle cx="362" cy="134" r="5.5"/><circle cx="352" cy="156" r="5"/><circle cx="378" cy="166" r="5"/>
+  </g>
+  <!-- becco: sotto più chiaro -->
+  <use href="#becco" fill="#211a1c"/>
+  <path d="M20 205L204 216L200 192Z" fill="#db4734"/>
+  <!-- occhio -->
+  <path d="M192 168C206 172 220 172 232 168" fill="none" stroke="#211a1c" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="246" cy="164" r="19" fill="#211a1c"/>
+  <circle cx="240" cy="157" r="6.5" fill="#fff"/>
+  <circle cx="253" cy="171" r="3" fill="#fff" fill-opacity=".7"/>
+</svg>
