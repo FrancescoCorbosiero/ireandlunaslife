@@ -28,15 +28,19 @@ const fHref = f?.externalUrl ?? (featured && fLinkable ? `/blog/${featured.id}` 
 const FTag = fHref ? 'a' : 'div';
 const fCover = featured && f ? autoCover('articolo', featured.id, f.cover) : undefined;
 
-// Categorie reali presenti, per i filtri client-side della griglia.
-const categorie = [...new Set(rest.map((a) => a.data.category))];
+// Categorie reali presenti, per i filtri client-side: quella in evidenza per prima.
+const categorie = [...new Set([...(f ? [f.category] : []), ...rest.map((a) => a.data.category)])];
+// Filtri e ricerca valgono anche per l'articolo in evidenza: stesso indice di ArticleCard.
+const fSearch = f
+  ? [f.title, f.excerpt, f.category].join(' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  : undefined;
 ---
 <Base
   active="blog"
   title={`Il blog · ${SITE_NAME}`}
-  description="Il blog di Irene e Luna: consigli, esperienze e pensieri per chi vuole crescere con il proprio cane."
+  description="Il blog di Irene e Luna: consigli per fotografare il cane, capirlo meglio e fare birdwatching in Lombardia."
   ogTitle={`Il blog · ${SITE_NAME}`}
-  ogDescription="Consigli, esperienze e pensieri per chi vuole crescere con il proprio cane."
+  ogDescription="Fotografia, educazione cinofila e birdwatching, raccontati da Irene."
   ogImage="/assets/articolo-il-mio-viaggio-nel-mondo-della-cinofilia.jpg"
   ogImageAlt="Luna che corre in un campo"
   ogImageWidth={1440}
@@ -49,66 +53,99 @@ const categorie = [...new Set(rest.map((a) => a.data.category))];
         <span class="eyebrow kicker-rule">Il blog</span>
         <h1 class="display-xl">Il diario di <span class="script">Ire &amp; Luna.</span></h1>
         <p class="lead">
-          Consigli, esperienze e pensieri per chi vuole crescere con il proprio cane.
+          Consigli, esperienze e pensieri per chi vuole crescere con il proprio cane, fotografarlo
+          bene e, ogni tanto, alzare il naso al cielo.
         </p>
       </div>
+      <!-- FILTRI + RICERCA (appaiono dal secondo articolo in poi) -->
+      {
+        rest.length > 0 && (
+          <div class="blog-toolbar" data-reveal>
+            <div class="blog-filters" data-blog-filters role="group" aria-label="Filtra per categoria">
+              <button class="chip is-active" type="button" data-cat="*" aria-pressed="true">Tutti</button>
+              {
+                categorie.map((c) => (
+                  <button class="chip" type="button" data-cat={c} aria-pressed="false">
+                    {c}
+                  </button>
+                ))
+              }
+            </div>
+            <label class="blog-search">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"></circle>
+                <path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              </svg>
+              <input
+                type="search"
+                placeholder="Cerca nel blog…"
+                data-blog-search
+                aria-label="Cerca negli articoli per titolo o argomento"
+                autocomplete="off"
+              />
+            </label>
+          </div>
+        )
+      }
     </div>
   </section>
 
-  <!-- FEATURED ARTICLE -->
+  <!-- FEATURED ARTICLE (dentro [data-blog-grid]: filtri e ricerca valgono anche per lui) -->
   {
     featured && f && (
-      <section class="section-tight">
-        <div class="container">
-          <FTag
-            class="svc-block"
-            {...fHref ? { href: fHref } : {}}
-            {...fExternal ? { target: '_blank', rel: 'noopener' } : {}}
-            data-reveal
-            style="text-decoration:none;"
-          >
-            {fCover ? (
-              <div
-                class="svc-block-media parallax-cover"
-                transition:name={fLinkable && !fExternal ? `art-img-${featured.id}` : undefined}
-              >
-                <img src={fCover} alt={f.coverAlt ?? f.title} loading="lazy" decoding="async" data-parallax data-parallax-cover />
+      <div data-blog-grid>
+        <section class="section-tight blog-featured" data-cat={f.category} data-search={fSearch}>
+          <div class="container">
+            <FTag
+              class="svc-block"
+              {...fHref ? { href: fHref } : {}}
+              {...fExternal ? { target: '_blank', rel: 'noopener' } : {}}
+              data-reveal
+              style="text-decoration:none;"
+            >
+              {fCover ? (
+                <div
+                  class="svc-block-media parallax-cover"
+                  transition:name={fLinkable && !fExternal ? `art-img-${featured.id}` : undefined}
+                >
+                  <img src={fCover} alt={f.coverAlt ?? f.title} loading="lazy" decoding="async" data-parallax data-parallax-cover />
+                </div>
+              ) : (
+                <div
+                  class="svc-block-media placeholder"
+                  style="min-height:280px; flex-direction:column; gap:8px;"
+                >
+                  <span>{f.placeholderLabel ?? 'FOTO'}</span>
+                </div>
+              )}
+              <div class="svc-block-body">
+                <div class="card-meta">
+                  <span style="color:var(--coral-deep);">In evidenza</span> · <span>{f.category}</span>
+                </div>
+                <h2 class="display-md" transition:name={fLinkable && !fExternal ? `art-${featured.id}` : undefined}>
+                  {f.title}
+                </h2>
+                <p>{f.excerpt}</p>
+                {
+                  fLinkable ? (
+                    <span class="text-link">
+                      {fExternal ? 'Leggi su Instagram' : "Leggi l'articolo"} <ArrowIcon size={14} />
+                    </span>
+                  ) : (
+                    <span class="text-link" style="opacity:0.55; cursor:default;">
+                      Presto disponibile
+                    </span>
+                  )
+                }
               </div>
-            ) : (
-              <div
-                class="svc-block-media placeholder"
-                style="min-height:280px; flex-direction:column; gap:8px;"
-              >
-                <span>{f.placeholderLabel ?? 'FOTO'}</span>
-              </div>
-            )}
-            <div class="svc-block-body">
-              <div class="card-meta">
-                <span style="color:var(--coral-deep);">In evidenza</span> · <span>{f.category}</span>
-              </div>
-              <h2 class="display-md" transition:name={fLinkable && !fExternal ? `art-${featured.id}` : undefined}>
-                {f.title}
-              </h2>
-              <p>{f.excerpt}</p>
-              {
-                fLinkable ? (
-                  <span class="text-link">
-                    {fExternal ? 'Leggi su Instagram' : "Leggi l'articolo"} <ArrowIcon size={14} />
-                  </span>
-                ) : (
-                  <span class="text-link" style="opacity:0.55; cursor:default;">
-                    Presto disponibile
-                  </span>
-                )
-              }
-            </div>
-          </FTag>
-        </div>
-      </section>
+            </FTag>
+          </div>
+        </section>
+      </div>
     )
   }
 
-  <!-- GRID + FILTRI + RICERCA (appare dal secondo articolo in poi) -->
+  <!-- GRIGLIA (appare dal secondo articolo in poi) -->
   {rest.length === 0 ? (
   <section class="section-tight bg-paws">
     <div class="container">
@@ -121,38 +158,13 @@ const categorie = [...new Set(rest.map((a) => a.data.category))];
   ) : (
   <section class="section-tight bg-paws">
     <div class="container">
-      <div class="blog-toolbar" data-reveal>
-        <div class="blog-filters" data-blog-filters role="group" aria-label="Filtra per categoria">
-          <button class="chip is-active" type="button" data-cat="*" aria-pressed="true">Tutti</button>
-          {
-            categorie.map((c) => (
-              <button class="chip" type="button" data-cat={c} aria-pressed="false">
-                {c}
-              </button>
-            ))
-          }
-        </div>
-        <label class="blog-search">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"></circle>
-            <path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
-          </svg>
-          <input
-            type="search"
-            placeholder="Cerca nel blog…"
-            data-blog-search
-            aria-label="Cerca negli articoli per titolo o argomento"
-            autocomplete="off"
-          />
-        </label>
-      </div>
       <div class="card-grid cols-3 stagger" data-blog-grid data-reveal data-delay="1">
         {rest.map((entry) => <ArticleCard entry={entry} />)}
       </div>
       <div class="blog-empty" data-blog-empty hidden>
         <p style="margin:0 0 12px;">
-          Nessun articolo trovato. Prova con un'altra parola (es. “cucciolo”, “passeggiata”,
-          “ciotola”)…
+          Nessun articolo trovato. Prova con un'altra parola (es. “foto”, “pausa”,
+          “binocolo”)…
         </p>
         <button class="btn btn-ghost btn-sm" type="button" data-blog-reset>Mostra tutti gli articoli</button>
       </div>
@@ -184,3 +196,10 @@ const categorie = [...new Set(rest.map((a) => a.data.category))];
     </div>
   </section>
 </Base>
+
+<style>
+  /* Le card hanno già la loro regola in site.css: qui serve all'articolo in evidenza. */
+  .blog-featured.is-hidden {
+    display: none;
+  }
+</style>

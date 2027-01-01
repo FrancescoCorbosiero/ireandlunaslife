@@ -27,7 +27,10 @@ const cover = autoCover('articolo', entry.id, d.cover);
 // Tempo di lettura (~200 parole/min) e indice dai titoli di secondo livello.
 const words = (entry.body ?? '').trim().split(/\s+/).length;
 const minutes = Math.max(1, Math.round(words / 200));
-const toc = headings.filter((h) => h.depth === 2);
+// (l'indice è già un elenco numerato: via l'eventuale "1. " del titolo).
+const toc = headings
+  .filter((h) => h.depth === 2)
+  .map((h) => ({ ...h, text: h.text.replace(/^\d+\.\s+/, '') }));
 
 // Condivisione: WhatsApp e copia link.
 const pageUrl = new URL(`/blog/${entry.id}/`, SITE).href;
@@ -43,10 +46,28 @@ const onSite = all.filter(
   (a) => a.id !== entry.id && a.data.status === 'published' && !a.data.externalUrl
 );
 const sameCat = onSite.filter((a) => a.data.category === d.category);
-const others = onSite.filter((a) => a.data.category !== d.category);
+const others = onSite
+  .filter((a) => a.data.category !== d.category)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 const related = [...sameCat, ...others]
   .sort((a, b) => (a.data.category === d.category ? -1 : 0) - (b.data.category === d.category ? -1 : 0))
   .slice(0, 3);
+
+// La CTA segue l'argomento: chi legge di foto o di uccelli va verso gli
+// shooting, chi legge di educazione o alimentazione verso la consulenza.
+const CTA_SHOOTING = {
+  title: ['E una foto', 'come si deve?'],
+  lead: 'Ritratti, corse, passeggiate: gli shooting si fanno in Lombardia, con i suoi tempi.',
+  href: '/contatti?servizio=shooting#scrivimi',
+  label: 'Prenota uno shooting',
+};
+const CTA_CONSULENZA = {
+  title: ['Hai una domanda', 'sul tuo cane?'],
+  lead: 'Scrivimi: ti rispondo io, di persona.',
+  href: '/contatti#scrivimi',
+  label: 'Prenota una consulenza',
+};
+const cta = ['Fotografia', 'Birdwatching'].includes(d.category) ? CTA_SHOOTING : CTA_CONSULENZA;
 
 const articleLd = {
   '@type': 'Article',
@@ -162,10 +183,10 @@ const crumbs = [
   <section class="section-tight bg-teal paper-bg" style="background-color:var(--teal);">
     <div class="container container-narrow">
       <div class="cta-band">
-        <h2 class="display-md">Hai una domanda<br />sul tuo cane?</h2>
-        <p class="lead">Scrivimi: ti rispondo io, di persona.</p>
+        <h2 class="display-md">{cta.title[0]}<br />{cta.title[1]}</h2>
+        <p class="lead">{cta.lead}</p>
         <div class="cta-row">
-          <a class="btn btn-lg" href="/contatti#scrivimi">Prenota una consulenza <ArrowIcon size={16} /></a>
+          <a class="btn btn-lg" href={cta.href}>{cta.label} <ArrowIcon size={16} /></a>
           {
             HAS_WA ? (
               <a class="btn btn-ghost-milk btn-lg" href={askWa} target="_blank" rel="noopener">

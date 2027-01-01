@@ -14,6 +14,8 @@ const comingSoon = d.status === 'coming-soon';
 // Senza foto, la card diventa un blocco colorato con la categoria: ogni
 // categoria ha il suo colore, così nel blog si riconoscono a colpo d'occhio.
 const TONE_BY_CATEGORY: Record<string, 'coral' | 'teal' | 'mist' | 'ink'> = {
+  Fotografia: 'coral',
+  Birdwatching: 'teal',
   Alimentazione: 'coral',
   Educazione: 'teal',
   Racconti: 'ink',

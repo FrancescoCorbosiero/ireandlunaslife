@@ -4,7 +4,7 @@ date: 2025-04-03
 category: "Racconti"
 excerpt: "Da Rocky, il mio primo barboncino, a Luna: come sono diventata educatrice cinofila e perché fare formazione con il tuo cane cambia la relazione."
 coverAlt: "Luna che corre in un campo"
-featured: true
+featured: false
 ---
 
 **Ciao! Sono Irene e questa è Luna, la mia compagna di avventure a quattro zampe.**
