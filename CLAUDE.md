@@ -1,6 +1,8 @@
 # CLAUDE.md — Ire & Luna's Life (ireandlunaslife.it)
 
-Sito di **Irene Bellapianta**, educatrice cinofila certificata APNEC, e della sua cagnolina Luna.
+Sito di **Irene Bellapianta**, fotografa di cani in Lombardia ed educatrice cinofila certificata
+APNEC, e della sua cagnolina Luna. Il tema principale sono portfolio e shooting; birdwatching e
+consulenze cinofile restano come contenuti e servizi.
 Il sito è gestito dallo studio per conto della cliente. Il branch di default è `main`.
 
 ## Generatore e versioni
@@ -17,11 +19,11 @@ Il sito è gestito dallo studio per conto della cliente. Il branch di default è
 ```
 src/
   content/articoli/*.md  # articoli del blog (Content Collection) — CONTENUTO
-  pages/                 # pagine: index, chi-sono, consulenze, contatti, blog, blog/[slug], 404, rss.xml.ts
-  components/            # Header, Footer, Sticker, Ticker, ArticleCard, CoverImage, icone…
+  pages/                 # pagine: index, portfolio, shooting, birdwatching, consulenze, chi-sono, contatti, blog, blog/[slug], 404, rss.xml.ts
+  components/            # Header, Footer, Sticker, Ticker, ArticleCard, CoverImage, PhotoGrid + portfolio.ts (gallerie da cartella), icone…
   layouts/Base.astro     # <head>: meta/OG, JSON-LD, font, ClientRouter
   styles/                # brand.css (design system: palette, font), site.css, sections.css, content.css, motion.css, effects.css
-  assets/                # foto delle pagine (ottimizzate da Astro), sticker/, fonts/
+  assets/                # foto delle pagine (ottimizzate da Astro), portfolio/ (gallerie), stickers/, illustrazioni/, fonts/
   scripts/               # site.ts (nav, modulo "Scrivimi", ricerca blog), motion.ts (GSAP + Lenis)
   lib/                   # seo.ts (SEO e JSON-LD), images.ts, dates.ts
   config.ts              # contatti, link social, WhatsApp, endpoint dei form
@@ -35,7 +37,8 @@ tools/legacy-scrape/     # script che ha creato l'archivio
 scripts/                 # optimize-assets.mjs, make-stickers.py
 ```
 
-Pagine e URL: `/`, `/chi-sono`, `/consulenze`, `/blog`, `/blog/<slug>`, `/contatti`, `/404`, `/rss.xml`.
+Pagine e URL: `/`, `/portfolio`, `/shooting`, `/birdwatching`, `/consulenze`, `/chi-sono`, `/blog`,
+`/blog/<slug>`, `/contatti`, `/404`, `/rss.xml`.
 
 ## Contenuto vs layout vs configurazione
 
@@ -73,7 +76,7 @@ Crea `src/content/articoli/<slug>.md`:
 ---
 title: "Titolo dell'articolo"
 date: 2026-06-01
-category: "Educazione"   # Educazione | Alimentazione | Dog-sitting | Racconti
+category: "Fotografia"   # Fotografia | Birdwatching | Educazione | Alimentazione | Dog-sitting | Racconti
 excerpt: "Riassunto breve mostrato nelle card."
 coverAlt: "Descrizione della copertina"
 featured: false
@@ -85,6 +88,15 @@ Corpo in **Markdown**.
 Campi opzionali (schema in `src/content.config.ts`): `cover`, `placeholderLabel`,
 `status` (`published` | `coming-soon`), `externalUrl`. La copertina si collega da sola se
 esiste `public/assets/articolo-<slug>.jpg`; le foto interne vanno in `public/assets/blog/`.
+
+### Aggiungere foto al portfolio
+
+Carica i file in `src/assets/portfolio/<cartella>/`: `ritratti`, `in-azione`, `a-sei-zampe`,
+`passeggiate`, `feste` compaiono in `/portfolio`, `birdwatching` in `/birdwatching`. Il nome del
+file diventa didascalia e `alt` (`birba-corre-nel-prato.jpg`; un `01-` davanti decide solo
+l'ordine), quindi deve descrivere la foto. Formati jpg, png, webp (niente HEIC). Le cartelle vuote
+non si vedono. `src/assets/birdwatching.jpg`, se c'è, sostituisce il disegno nell'hero di
+`/birdwatching`. Il sito promette ai clienti che le loro foto escono solo con il loro consenso.
 
 ### Aggiungere una pagina
 
