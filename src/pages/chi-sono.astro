@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import ArrowIcon from '../components/ArrowIcon.astro';
 import Sticker from '../components/Sticker.astro';
-import { IG_HANDLE, IG_URL, SITE_NAME, SITE_TAGLINE, OWNER_NAME, TEAM_BRANCO_URL, CERTIFIED_SINCE } from '../config';
+import { IG_HANDLE, IG_URL, SITE_NAME, SITE_TAGLINE, OWNER_NAME, CERTIFIED_SINCE } from '../config';
 import { assetImage } from '../lib/images';
 import selfiePhoto from '../assets/irene-luna-selfie.jpg';
 import heroPhoto from '../assets/hero.jpg';
@@ -102,7 +102,7 @@ const w = (img: ImageMetadata, list: number[]) => [...new Set(list.map((x) => Ma
         <ul class="cs-creds" data-intro style="--intro-d:0.8s;">
           <li><b>{CERTIFIED_SINCE}</b><span>diploma di educatrice cinofila</span></li>
           <li><b>APNEC</b><span>certificazione professionale</span></li>
-          <li><b>Branco</b><span>parte del Team Branco</span></li>
+          <li><b>Foto</b><span>shooting per cani in Lombardia</span></li>
         </ul>
         <div class="cs-ctas" data-intro style="--intro-d:0.95s;">
           <a class="btn btn-lg" href="/contatti?servizio=shooting#scrivimi">
@@ -247,7 +247,7 @@ const w = (img: ImageMetadata, list: number[]) => [...new Set(list.map((x) => Ma
         </p>
         <div class="cta-row">
           <a class="btn btn-lg btn-dark" href="/contatti#scrivimi">Scrivimi</a>
-          <a class="btn btn-ghost btn-lg" href={TEAM_BRANCO_URL} target="_blank" rel="noopener">Team Branco</a>
+          <a class="btn btn-ghost btn-lg" href="/shooting">Guarda gli shooting</a>
         </div>
       </div>
       <aside class="ig-card" data-tilt aria-label="Il profilo Instagram di Irene e Luna">

@@ -3,7 +3,7 @@
    "Preparazione": qui si concentrerà la configurazione SEO definitiva
    quando i contenuti saranno reali (titoli, description, OG image dedicate…).
    ===================================================================== */
-import { SITE, SITE_NAME, OWNER_NAME, EMAIL, PHONE, IG_URL, TIKTOK_URL, FACEBOOK_URL, TEAM_BRANCO_URL } from '../config';
+import { SITE, SITE_NAME, OWNER_NAME, EMAIL, PHONE, IG_URL, TIKTOK_URL, FACEBOOK_URL } from '../config';
 import { publicImage } from './images';
 
 export const DEFAULT_DESCRIPTION =
@@ -24,7 +24,7 @@ export function absoluteUrl(path: string): string {
   return new URL(path, SITE).href;
 }
 
-const SAME_AS = [IG_URL, TIKTOK_URL, FACEBOOK_URL, TEAM_BRANCO_URL];
+const SAME_AS = [IG_URL, TIKTOK_URL, FACEBOOK_URL];
 /** Dove lavora Irene: vale per l'attività e per i singoli servizi. */
 export const AREA_SERVED = { '@type': 'AdministrativeArea', name: 'Lombardia' };
 

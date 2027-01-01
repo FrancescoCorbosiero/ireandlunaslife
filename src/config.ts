@@ -22,7 +22,6 @@ export const IG_PERSONAL_URL = 'https://www.instagram.com/irenebellapianta/';
 export const TIKTOK_URL = 'https://www.tiktok.com/@ireandlunaslife';
 export const FACEBOOK_URL = 'https://www.facebook.com/share/1BsukpDQSX/';
 export const ETSY_URL = 'https://ojodediosbyire.etsy.com/';
-export const TEAM_BRANCO_URL = 'https://www.teambranco.com/pages/irene-bellapianta';
 /** Modulo Google per il piano alimentare personalizzato. */
 export const NUTRITION_FORM_URL = 'https://docs.google.com/forms/d/1B9JAsYbZ6LBWKU1vyhkWXpnS-uC8aW7uE3Ihjty4mW0/viewform';
 

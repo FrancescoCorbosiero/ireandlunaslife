@@ -6,7 +6,7 @@ import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import InstagramIcon from '../components/InstagramIcon.astro';
 import Sticker from '../components/Sticker.astro';
 import Ticker from '../components/Ticker.astro';
-import teamBranco from '../assets/team-branco.png';
+import insiemePhoto from '../assets/hero.jpg';
 import stkLunaPanchina from '../assets/stickers/luna-panchina.webp';
 import stkLunaMuso from '../assets/stickers/luna-muso.webp';
 import {
@@ -22,7 +22,6 @@ import {
   TIKTOK_URL,
   FACEBOOK_URL,
   ETSY_URL,
-  TEAM_BRANCO_URL,
   NUTRITION_FORM_URL,
 } from '../config';
 
@@ -266,17 +265,10 @@ const servizi = [
           <li><a class="pill pill-coral" href={ETSY_URL} target="_blank" rel="noopener">Il negozio Etsy</a></li>
         </ul>
       </div>
-      <a class="team-card team-card--stack" href={TEAM_BRANCO_URL} target="_blank" rel="noopener" data-reveal>
-        <span class="team-logo">
-          <Image src={teamBranco} alt="Logo Team Branco" widths={[280, 560]} sizes="240px" loading="lazy" />
-        </span>
-        <span class="team-copy">
-          <span class="eyebrow">Faccio parte di</span>
-          <span class="team-title">Team Branco</span>
-          <span class="team-text">Scopri i miei servizi cinofili sulla mia pagina del Team.</span>
-        </span>
-        <span class="door-go team-go">Vai a Team Branco <b><ArrowIcon size={22} /></b></span>
-      </a>
+      <figure class="polaroid c-polaroid" data-reveal>
+        <Image src={insiemePhoto} alt="Irene e Luna sdraiate insieme sul pavimento" widths={[370, 740]} sizes="370px" loading="lazy" />
+        <figcaption>ti aspettiamo!</figcaption>
+      </figure>
     </div>
   </section>
 </Base>

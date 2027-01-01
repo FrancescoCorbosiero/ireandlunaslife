@@ -15,7 +15,6 @@ import {
   TIKTOK_URL,
   FACEBOOK_URL,
   ETSY_URL,
-  TEAM_BRANCO_URL,
 } from '../config';
 import WhatsAppIcon from './WhatsAppIcon.astro';
 import lunaMuso from '../assets/stickers/luna-muso.webp';
@@ -49,9 +48,7 @@ const wordmark = ['ire & luna’s', 'life'];
                 <WhatsAppIcon size={15} /> WhatsApp
               </a>
             ) : (
-              <a class="btn btn-ghost-milk btn-sm" href={TEAM_BRANCO_URL} target="_blank" rel="noopener">
-                Team Branco
-              </a>
+              <a class="btn btn-ghost-milk btn-sm" href="/portfolio">Guarda le foto</a>
             )
           }
         </div>
@@ -81,7 +78,6 @@ const wordmark = ['ire & luna’s', 'life'];
           <h5>Contatti</h5>
           <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
           {HAS_WA && <a href={`tel:${PHONE}`}>{PHONE_DISPLAY}</a>}
-          <a href={TEAM_BRANCO_URL} target="_blank" rel="noopener">Team Branco</a>
         </div>
       </div>
     </div>

@@ -12,7 +12,6 @@ import heroPhoto from '../assets/luna-sguardo.jpg';
 import aboutPhoto from '../assets/chi-sono.jpg';
 import ciotolaPhoto from '../assets/luna-ciotola.jpg';
 import lagoPhoto from '../assets/irene-lago.jpg';
-import teamBranco from '../assets/team-branco.png';
 import stkIreneLuna from '../assets/stickers/irene-luna.webp';
 import stkLunaPrato from '../assets/stickers/luna-prato.webp';
 import stkLunaMuso from '../assets/stickers/luna-muso.webp';
@@ -23,14 +22,13 @@ import {
   IG_URL,
   HAS_WA,
   waLink,
-  TEAM_BRANCO_URL,
   CERTIFIED_SINCE,
 } from '../config';
 
 /* Home: una pagina sola con un compito solo, far vedere le foto e portare allo
    shooting. Ordine: promessa e CTA → la bacheca delle foto → scegli lo shooting
    → chi siamo → i tre mondi (foto, cani, uccelli) → come ragiono → come si
-   inizia → blog → Team Branco → CTA. Il filo è uno: Irene legge i cani da
+   inizia → blog → CTA. Il filo è uno: Irene legge i cani da
    educatrice, e per questo li fotografa così. */
 
 // Blog: un articolo per tema (foto, uccelli, cani…), al massimo tre, più il
@@ -435,9 +433,9 @@ const w = (img: ImageMetadata, list: number[]) => [...new Set(list.map((x) => Ma
           <div class="head-block">
             <span class="eyebrow kicker-rule">Dal blog</span>
             <h2 class="display-lg" id="blog-title">
-              Racconti di
+              Racconti a
               <br />
-              <span class="script">zampe e ali.</span>
+              <span class="script">quattro zampe.</span>
             </h2>
           </div>
           <a class="btn btn-ghost" href="/blog">
@@ -453,7 +451,7 @@ const w = (img: ImageMetadata, list: number[]) => [...new Set(list.map((x) => Ma
             ))}
             <a class="hs-item hs-more" href="/blog">
               <span class="hs-more-n">{nArticoli}</span>
-              <span class="hs-more-t">{nArticoli === 1 ? 'articolo, e altri in arrivo' : 'articoli tra foto, cani e uccelli'}</span>
+              <span class="hs-more-t">{nArticoli === 1 ? 'articolo, e altri in arrivo' : 'articoli per crescere con il tuo cane'}</span>
               <span class="hs-more-cta">
                 Vai al blog <ArrowIcon size={18} />
               </span>
@@ -463,23 +461,6 @@ const w = (img: ImageMetadata, list: number[]) => [...new Set(list.map((x) => Ma
       </section>
     )
   }
-
-  <!-- TEAM BRANCO: il gruppo di professionisti di cui Irene fa parte. -->
-  <section class="section-tight hm-team" aria-labelledby="team-title">
-    <div class="container">
-      <a class="team-card" href={TEAM_BRANCO_URL} target="_blank" rel="noopener" data-reveal>
-        <span class="team-logo">
-          <Image src={teamBranco} alt="Logo Team Branco" widths={[280, 560]} sizes="240px" loading="lazy" />
-        </span>
-        <span class="team-copy">
-          <span class="eyebrow">Faccio parte di</span>
-          <span class="team-title" id="team-title">Team Branco</span>
-          <span class="team-text">Scopri i miei servizi cinofili sulla mia pagina del Team.</span>
-        </span>
-        <span class="door-go team-go">Vai a Team Branco <b><ArrowIcon size={22} /></b></span>
-      </a>
-    </div>
-  </section>
 
   <!-- CTA: foglio corallo, badge che gira, Irene e Luna che spuntano dal fondo -->
   <section class="h-cta" data-sticky-until aria-labelledby="cta-title">

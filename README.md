@@ -40,7 +40,7 @@ npm run assets     # rigenera favicon + comprime le foto di public/assets
 
 | URL | Cosa c'è |
 |---|---|
-| `/` | Hero, la bacheca di foto, gli shooting, chi siamo, i tre mondi (cani, foto, uccelli), come funziona, blog, Team Branco |
+| `/` | Hero, la bacheca di foto, gli shooting, chi siamo, i tre mondi (cani, foto, uccelli), come funziona, blog |
 | `/portfolio` | La striscia di Luna, il ritratto da vicino, "dietro lo scatto" e le foto dei clienti (quando ci sono) |
 | `/shooting` | I quattro shooting, come funziona, le regole sul set, il preventivo, le domande |
 | `/birdwatching` | Le stagioni, le regole in natura, cinque posti in Lombardia, le foto (quando ci sono) |
@@ -57,7 +57,7 @@ reindirizzano (`redirects` in `astro.config.mjs`).
 
 ```
 src/
-  config.ts              # ⭐ contatti, link social, Team Branco, WhatsApp (vuoto), stile titoli
+  config.ts              # ⭐ contatti, link social, WhatsApp (vuoto), stile titoli
   lib/seo.ts             # default SEO + JSON-LD (Person/LocalBusiness/breadcrumb)
   layouts/Base.astro     # <head>: meta/OG, JSON-LD, font, ClientRouter
   components/            # Header, Footer, Sticker, Ticker, ArticleCard, PhotoGrid, icone…
@@ -173,6 +173,5 @@ primo uso) e salva in `src/assets/stickers/`. Nelle pagine:
 - **Prezzi degli shooting**: oggi la pagina promette un preventivo scritto prima di fissare la data.
 - **Numero WhatsApp** (se Irene vuole usarlo): `WA_NUMBER` in `src/config.ts`.
 - **AWS SES**: dominio, sandbox, utente IAM, `.env`.
-- **Rilettura di Irene**: testi degli shooting e i quattro articoli nuovi (foto con il telefono,
-  segnali di stress, birdwatching).
+- **Rilettura di Irene**: testi di portfolio, shooting e birdwatching.
 - **Verifica Search Console**: `GOOGLE_SITE_VERIFICATION` in `src/lib/seo.ts`.

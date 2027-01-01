@@ -20,9 +20,6 @@ import { IG_HANDLE, IG_URL, SITE_NAME } from '../config';
 const heroPhoto = assetImage('birdwatching');
 const foto = birdPhotos();
 
-const GUIDA = '/blog/birdwatching-in-lombardia-da-dove-cominciare';
-const CON_IL_CANE = '/blog/birdwatching-con-il-cane';
-
 const articoli = (await getCollection('articoli'))
   .filter((a) => a.data.status === 'published' && a.data.category === 'Birdwatching')
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
@@ -145,7 +142,7 @@ const w = (img: ImageMetadata, list: number[]) => [...new Set(list.map((x) => Ma
           raccolgo {foto.length > 0 ? 'foto, appunti' : 'appunti'} e consigli per cominciare.
         </p>
         <div class="hm-ctas" data-intro style="--intro-d:0.8s;">
-          <a class="btn btn-lg" href={GUIDA}>Da dove comincio? <ArrowIcon size={16} /></a>
+          <a class="btn btn-lg" href="#dove">Da dove comincio? <ArrowIcon size={16} /></a>
           <a class="btn btn-ghost btn-lg" href="#stagioni">Le quattro stagioni</a>
         </div>
         <ul class="hm-facts" data-intro style="--intro-d:0.95s;">
@@ -234,7 +231,7 @@ const w = (img: ImageMetadata, list: number[]) => [...new Set(list.map((x) => Ma
         <span class="eyebrow kicker-rule">Le stagioni</span>
         <h2 class="display-lg" id="sg-title">C’è sempre <span class="script">qualcuno in volo.</span></h2>
       </div>
-      <a class="btn btn-ghost" href={GUIDA}>Leggi la guida <ArrowIcon size={15} /></a>
+      <a class="btn btn-ghost" href="#dove">Dove andare <ArrowIcon size={15} /></a>
     </div>
     <div class="hs-viewport">
       <div class="hs-track" data-hscroll-track>
@@ -250,11 +247,11 @@ const w = (img: ImageMetadata, list: number[]) => [...new Set(list.map((x) => Ma
             </div>
           ))
         }
-        <a class="hs-item hs-more" href={GUIDA}>
-          <span class="hs-more-n">1°</span>
-          <span class="hs-more-t">passo: dove andare e cosa portare.</span>
+        <a class="hs-item hs-more" href="#dove">
+          <span class="hs-more-n">5</span>
+          <span class="hs-more-t">posti in Lombardia per cominciare.</span>
           <span class="hs-more-cta">
-            Leggi la guida <ArrowIcon size={18} />
+            Scopri dove <ArrowIcon size={18} />
           </span>
         </a>
       </div>
@@ -312,10 +309,6 @@ const w = (img: ImageMetadata, list: number[]) => [...new Set(list.map((x) => Ma
           ))
         }
       </div>
-      <p class="doors-more" data-reveal>
-        Vuoi portare anche il cane?
-        <a class="text-link" href={CON_IL_CANE}>Leggi prima questo <ArrowIcon size={14} /></a>
-      </p>
     </div>
   </section>
 

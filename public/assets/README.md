@@ -26,7 +26,7 @@ Ci sono due cartelle di foto:
 | File | Dove compare |
 |---|---|
 | `luna-sguardo.jpg` | Home (disco dell'hero e bacheca), Portfolio (il ritratto da vicino), Shooting (Ritratto) |
-| `hero.jpg` | Chi sono, la polaroid "felici e insieme" |
+| `hero.jpg` | Chi sono, la polaroid "felici e insieme"; Contatti (polaroid) |
 | `chi-sono.jpg` | Home, la foto ad arco di "Chi siamo" |
 | `irene-luna-selfie.jpg` | Chi sono, il ritratto dell'hero (lo sostituisce `ritratto.jpg`, se lo carichi) |
 | `irene-lago.jpg` | Home (polaroid dell'approccio), Shooting (Passeggiata fotografica), Consulenze (Educazione), Chi sono |
@@ -40,7 +40,6 @@ Ci sono due cartelle di foto:
 | `birdwatching.jpg` | Non c'è ancora: se la carichi, sostituisce il disegno nell'hero di Birdwatching |
 | `portfolio/ritratti/`, `in-azione/`, `a-sei-zampe/`, `passeggiate/`, `feste/` | Portfolio, la galleria dei clienti (il nome del file è la didascalia) |
 | `portfolio/birdwatching/` | Birdwatching, la galleria degli uccelli |
-| `team-branco.png` | Card Team Branco (home e contatti) |
 
 ## Sticker e disegni
 
