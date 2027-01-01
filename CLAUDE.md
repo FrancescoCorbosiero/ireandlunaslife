@@ -21,6 +21,7 @@ src/
   content/articoli/*.md  # articoli del blog (Content Collection) — CONTENUTO
   pages/                 # pagine: index, portfolio, shooting, birdwatching, consulenze, chi-sono, contatti, blog, blog/[slug], 404, rss.xml.ts
   components/            # Header, Footer, Sticker, Ticker, ArticleCard, CoverImage, PhotoGrid + portfolio.ts (gallerie da cartella), icone…
+                         # RitrattoCane: la polaroid del modulo in /contatti (con scripts/ritratto.ts e styles/ritratto.css)
   layouts/Base.astro     # <head>: meta/OG, JSON-LD, font, ClientRouter
   styles/                # brand.css (design system: palette, font), site.css, sections.css, content.css, motion.css, effects.css
   assets/                # foto delle pagine (ottimizzate da Astro), portfolio/ (gallerie), stickers/, illustrazioni/, fonts/

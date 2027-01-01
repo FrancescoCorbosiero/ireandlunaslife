@@ -30,12 +30,14 @@ function encodeForm(form: HTMLFormElement): string {
   return params.toString();
 }
 function submitForm(form: HTMLFormElement): Promise<boolean> {
+  const body = encodeForm(form);
   return fetch(FORM_ENDPOINT || '/', {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
-    body: encodeForm(form),
+    body,
     // keepalive: la richiesta sopravvive anche se l'utente naviga subito via.
-    keepalive: true,
+    // Il browser lo permette solo sotto i 64 kB: con la foto del cane si fa senza.
+    keepalive: body.length < 60_000,
   })
     .then((res) => res.ok)
     .catch(() => false);
@@ -79,6 +81,8 @@ function validateField(field: Element): boolean {
   let ok = true;
   if (input.hasAttribute('required') && !input.value.trim()) ok = false;
   const type = (input as HTMLInputElement).type;
+  // Gruppo di scelte: conta se ce n'è una segnata, non il valore della prima.
+  if (type === 'radio' && input.hasAttribute('required')) ok = !!field.querySelector('input:checked');
   if (type === 'email' && input.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value)) ok = false;
   if (type === 'tel' && input.value && input.value.replace(/\D/g, '').length < 6) ok = false;
   // Collega il messaggio d'errore all'input per le tecnologie assistive.
@@ -122,8 +126,14 @@ function setupSteps(form: HTMLFormElement): StepController {
     // Il focus solo sulle navigazioni dell'utente: all'init ruberebbe
     // focus e scroll alla pagina appena caricata.
     if (!focusFirst) return;
-    const firstInput = panels[i].querySelector<HTMLElement>('input, textarea, select');
-    if (firstInput) setTimeout(() => firstInput.focus(), 120);
+    const firstInput =
+      panels[i].querySelector<HTMLElement>('input[type="radio"]:checked') ??
+      panels[i].querySelector<HTMLElement>('input, textarea, select');
+    if (changed) form.dispatchEvent(new CustomEvent('passo', { detail: { i } }));
+    if (firstInput) setTimeout(() => firstInput.focus({ preventScroll: true }), 120);
+    // Se l'inizio del modulo è uscito dallo schermo, ci si torna.
+    const card = form.closest<HTMLElement>('.form-card') ?? form;
+    if (changed && card.getBoundingClientRect().top < 0) scrollToTarget(card);
   }
   function validatePanel(i: number): boolean {
     const invalid = Array.from(panels[i].querySelectorAll('.field')).filter((f) => !validateField(f));
@@ -151,6 +161,7 @@ function setupSteps(form: HTMLFormElement): StepController {
       success.focus(); // il markup ha tabindex="-1" + role="status"
       successBurst(success);
     }
+    form.dispatchEvent(new CustomEvent('inviato'));
   }
 
   form.querySelectorAll('[data-next]').forEach((btn) => {
@@ -209,8 +220,9 @@ function stepFormText(d: FormData): { nome: string; text: string } {
     'Ciao Irene, ti scrivo dal sito.',
     '',
     'Nome: ' + nome,
+    'Il mio cane: ' + [get('cane'), ...d.getAll('carattere').map((c) => c.toString().toLowerCase())].filter(Boolean).join(', '),
     'Mi serve: ' + (get('servizio') || '—'),
-    'Il mio cane: ' + (get('animale') || '—'),
+    ...(get('animale') ? ['', get('animale'), ''] : []),
     'Email: ' + (get('email') || '—'),
     'Telefono: ' + (get('telefono') || '—'),
   ];
@@ -229,17 +241,17 @@ function initStepForm(): void {
   let sending = false;
 
   // ?servizio=alimentazione (dai bottoni di /consulenze) preseleziona la voce.
-  const select = form.querySelector<HTMLSelectElement>('[data-servizio]');
+  const servizi = Array.from(form.querySelectorAll<HTMLInputElement>('input[name="servizio"]'));
   const hint = form.querySelector<HTMLElement>('[data-nutrition-hint]');
   const syncHint = (): void => {
-    if (hint && select) hint.hidden = select.value !== 'Alimentazione';
+    if (hint) hint.hidden = servizi.find((s) => s.checked)?.value !== 'Alimentazione';
   };
   const wanted = new URLSearchParams(location.search).get('servizio');
-  if (select && wanted) {
-    const opt = Array.from(select.options).find((o) => o.value.toLowerCase().startsWith(wanted.toLowerCase()));
-    if (opt) select.value = opt.value;
+  if (wanted) {
+    const opt = servizi.find((o) => o.value.toLowerCase().startsWith(wanted.toLowerCase()));
+    if (opt) opt.checked = true;
   }
-  select?.addEventListener('change', syncHint);
+  servizi.forEach((s) => s.addEventListener('change', syncHint));
   syncHint();
 
   form.addEventListener('submit', async (e) => {

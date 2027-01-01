@@ -1,0 +1,227 @@
+---
+/* La polaroid del modulo "Scrivimi": il ritratto del cane di chi scrive, che
+   si compone risposta dopo risposta (scripts/ritratto.ts).
+   Colori del manto: variabili --m1 (base), --m2 (scuro), --m3 (chiaro).
+   I pezzi alternativi hanno data-orecchie / data-scena / data-tratto: lo script
+   mostra quello scelto con style.display, così l'SVG resta completo anche
+   quando diventa un'immagine da salvare. */
+const INK = '#211a1c';
+const hide = 'display:none';
+---
+<figure class="rt-pol" data-ritratto>
+  <div class="rt-photo">
+    <svg
+      data-rt-svg
+      viewBox="0 0 400 420"
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="Il ritratto del tuo cane, in costruzione"
+      style="--m1:#8d9aa6; --m2:#3c434c; --m3:#f3ece2;"
+    >
+      <defs>
+        <filter id="rt-sticker" x="-15%" y="-15%" width="130%" height="130%">
+          <feMorphology in="SourceAlpha" operator="dilate" radius="6" result="d"></feMorphology>
+          <feFlood flood-color="#fff"></feFlood>
+          <feComposite in2="d" operator="in" result="b"></feComposite>
+          <feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+        </filter>
+        <clipPath id="rt-testa-clip"><path d="M200 92C262 92 303 132 305 190C306 236 286 262 268 284C250 304 228 316 200 316C172 316 150 304 132 284C114 262 94 236 95 190C97 132 138 92 200 92Z"></path></clipPath>
+        <clipPath id="rt-corpo-clip"><path d="M84 440C82 352 128 306 200 306C272 306 318 352 316 440Z"></path></clipPath>
+      </defs>
+
+      <!-- ═══ SCENE ═══ -->
+      <g data-scena="base">
+        <rect width="400" height="420" fill="#8fd6cd"></rect>
+        <circle cx="200" cy="206" r="164" fill="#ffc43d"></circle>
+        <path d="M0 352C90 322 150 340 220 334S350 320 400 344V420H0Z" fill="#145a5c"></path>
+      </g>
+      <g data-scena="ritratto" style={hide}>
+        <rect width="400" height="420" fill="#4a2747"></rect>
+        <path d="M0 0H150L330 420H0Z" fill="#6b3d67"></path>
+        <circle cx="200" cy="196" r="172" fill="#ff7d68" fill-opacity=".9"></circle>
+        <circle cx="200" cy="196" r="138" fill="#ffc6b8" fill-opacity=".5"></circle>
+        <g stroke={INK} stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M52 92V420" fill="none"></path>
+          <path d="M8 96L40 34H92L104 96Z" fill="#fff5ec"></path>
+        </g>
+        <path d="M18 112L0 176M56 114V184M94 112L118 172" stroke="#ffc43d" stroke-width="6" stroke-linecap="round" fill="none"></path>
+      </g>
+      <g data-scena="azione" style={hide}>
+        <rect width="400" height="420" fill="#ffc6b8"></rect>
+        <circle cx="326" cy="76" r="44" fill="#fff5ec"></circle>
+        <path d="M0 250C80 222 150 246 230 232S350 222 400 240V420H0Z" fill="#ffc43d"></path>
+        <path d="M0 330C100 300 220 330 400 304V420H0Z" fill="#db8a1e"></path>
+        <g data-rt-vento stroke="#fff" stroke-width="9" stroke-linecap="round"><path d="M-10 120H92M-10 168H58M-10 226H80M330 150H410M352 206H410M320 262H410"></path></g>
+        <g stroke="#145a5c" stroke-width="5" stroke-linecap="round" fill="none"><path d="M30 392Q26 366 14 352M44 396Q46 368 58 350M350 388Q346 362 332 350M366 392Q370 364 384 348"></path></g>
+      </g>
+      <g data-scena="sei-zampe" style={hide}>
+        <rect width="400" height="420" fill="#ffc43d"></rect>
+        <path d="M0 290H400V420H0Z" fill="#ff7d68"></path>
+        <!-- la persona: mezza figura accanto, guancia contro orecchio -->
+        <path d="M222 440C214 320 262 268 334 262C380 260 420 280 430 330V440Z" fill="#2f9c9a"></path>
+        <path d="M262 150C258 74 312 44 356 54C414 66 422 130 416 196C414 236 424 264 432 282H300C278 250 264 200 262 150Z" fill="#4a2747"></path>
+        <path d="M304 212H352V268C340 290 316 288 304 270Z" fill="#e9a988"></path>
+        <path d="M280 152C280 112 306 96 332 98C364 100 378 128 374 166C370 206 350 230 326 230C298 230 280 196 280 152Z" fill="#f6c3a4"></path>
+        <path d="M276 150C282 100 330 84 378 122C352 122 316 124 276 150Z" fill="#4a2747"></path>
+        <path d="M302 166Q311 176 320 166M342 164Q351 174 360 164M318 200Q334 214 350 198" fill="none" stroke={INK} stroke-width="5" stroke-linecap="round"></path>
+      </g>
+      <g data-scena="passeggiata" style={hide}>
+        <rect width="400" height="420" fill="#cdeee8"></rect>
+        <path d="M0 210L70 104L122 172L196 70L282 196L334 128L400 208V300H0Z" fill="#2f9c9a"></path>
+        <path d="M196 70L226 114L204 128L184 110L170 106ZM70 104L90 130L66 136L54 128Z" fill="#fff5ec"></path>
+        <path d="M0 232H400V330H0Z" fill="#8fd6cd"></path>
+        <path d="M40 262H120M230 250H330M280 284H380" stroke="#fff" stroke-width="6" stroke-linecap="round"></path>
+        <path d="M0 318C110 286 290 300 400 326V420H0Z" fill="#145a5c"></path>
+        <path d="M150 420C170 380 176 340 168 304H206C214 346 236 384 272 420Z" fill="#ffc43d"></path>
+      </g>
+      <g data-scena="educazione" style={hide}>
+        <rect width="400" height="420" fill="#2f9c9a"></rect>
+        <path d="M0 330H400V420H0Z" fill="#145a5c"></path>
+        <circle cx="200" cy="196" r="166" fill="none" stroke="#ffc43d" stroke-width="22"></circle>
+        <circle cx="200" cy="196" r="166" fill="none" stroke="#ff7d68" stroke-width="22" stroke-dasharray="58 72"></circle>
+        <g stroke={INK} stroke-width="4" stroke-linejoin="round"><path d="M8 404L40 318L72 404Z" fill="#ff7d68"></path><path d="M328 404L360 318L392 404Z" fill="#ff7d68"></path></g>
+        <path d="M27 366H53M347 366H373" stroke="#fff5ec" stroke-width="11"></path>
+      </g>
+      <g data-scena="alimentazione" style={hide}>
+        <rect width="400" height="420" fill="#ff7d68"></rect>
+        <g fill="#ffc6b8" fill-opacity=".7"><circle cx="48" cy="64" r="22"></circle><circle cx="352" cy="92" r="22"></circle><circle cx="30" cy="206" r="22"></circle><circle cx="370" cy="236" r="22"></circle></g>
+        <circle cx="200" cy="200" r="160" fill="#fff5ec"></circle>
+      </g>
+      <g data-scena="dog-sitting" style={hide}>
+        <rect width="400" height="420" fill="#4a2747"></rect>
+        <rect x="26" y="34" width="118" height="150" rx="8" fill="#8fd6cd" stroke="#fff5ec" stroke-width="10"></rect>
+        <path d="M85 34V184M26 110H144" stroke="#fff5ec" stroke-width="8"></path>
+        <circle cx="330" cy="78" r="52" fill="#ffc43d" fill-opacity=".28"></circle>
+        <path d="M296 96L310 44H352L366 96Z" fill="#ffc43d"></path><path d="M331 96V260" stroke="#fff5ec" stroke-width="7"></path>
+        <path d="M18 420V276C18 226 62 206 110 206H290C340 206 382 226 382 276V420Z" fill="#ff7d68"></path>
+        <path d="M200 206V420" stroke="#db4734" stroke-width="6"></path>
+      </g>
+
+      <!-- ═══ IL CANE ═══ -->
+      <g data-rt-cane filter="url(#rt-sticker)">
+        <g data-rt-corpo>
+          <path d="M84 440C82 352 128 306 200 306C272 306 318 352 316 440Z" fill="var(--m1)"></path>
+          <g clip-path="url(#rt-corpo-clip)">
+            <path data-macchia d="M250 300C300 320 330 380 320 450H270C282 396 276 340 250 300Z" fill="var(--m2)"></path>
+            <ellipse cx="200" cy="410" rx="62" ry="78" fill="var(--m3)"></ellipse>
+          </g>
+          <!-- bandana e medaglietta con l'iniziale -->
+          <path d="M116 318C150 352 250 352 284 318L278 350L208 412Q200 418 192 412L122 350Z" fill="#ff7d68"></path>
+          <path d="M116 318C150 352 250 352 284 318L282 332C248 362 152 362 118 332Z" fill="#db4734"></path>
+          <g data-rt-medaglia>
+            <circle cx="200" cy="376" r="24" fill="#ffc43d" stroke={INK} stroke-width="4"></circle>
+            <text data-rt-iniziale x="200" y="386" text-anchor="middle" font-family="'Lilita One', Arial Black, sans-serif" font-size="28" fill={INK}>?</text>
+          </g>
+        </g>
+
+        <g data-rt-testa>
+          <!-- orecchie dietro la testa -->
+          <g data-orecchie="dritte">
+            {[1, -1].map((s) => (
+              <g data-rt-orecchio={s === 1 ? 's' : 'd'} transform={s === 1 ? undefined : 'matrix(-1 0 0 1 400 0)'}>
+                <g data-rt-perno>
+                  <path d="M104 158C88 104 86 44 108 20C146 34 178 74 186 116Z" fill="var(--m2)"></path>
+                  <path d="M118 132C106 96 104 62 114 46C138 62 158 86 164 112Z" fill="#f2a899"></path>
+                </g>
+              </g>
+            ))}
+          </g>
+          <g data-orecchie="a metà" style={hide}>
+            {[1, -1].map((s) => (
+              <g data-rt-orecchio={s === 1 ? 's' : 'd'} transform={s === 1 ? undefined : 'matrix(-1 0 0 1 400 0)'}>
+                <g data-rt-perno>
+                  <path d="M102 164C84 116 88 72 116 54C150 64 176 90 186 118Z" fill="var(--m2)"></path>
+                  <path d="M116 54C84 56 52 82 50 124C82 136 124 116 146 80Z" fill="var(--m1)"></path>
+                  <path d="M116 54C84 56 52 82 50 124C82 136 124 116 146 80Z" fill={INK} fill-opacity=".22"></path>
+                </g>
+              </g>
+            ))}
+          </g>
+
+          <path d="M200 92C262 92 303 132 305 190C306 236 286 262 268 284C250 304 228 316 200 316C172 316 150 304 132 284C114 262 94 236 95 190C97 132 138 92 200 92Z" fill="var(--m1)"></path>
+          <g clip-path="url(#rt-testa-clip)">
+            <path data-macchia d="M206 84C280 84 320 130 314 210C308 254 280 262 256 250C230 236 216 206 214 170C212 140 208 110 206 84Z" fill="var(--m2)"></path>
+            <path d="M200 88C188 128 182 168 170 220H230C218 168 212 128 200 88Z" fill="var(--m3)"></path>
+            <ellipse cx="200" cy="262" rx="66" ry="56" fill="var(--m3)"></ellipse>
+            <path data-macchia="focato" d="M132 168a17 12 -12 1 0 34 -7a17 12 -12 1 0 -34 7M234 161a17 12 12 1 0 34 7a17 12 12 1 0 -34 -7" fill="var(--m3)" style={hide}></path>
+            <g data-tratto="Anziano" style={hide} fill="#fff" fill-opacity=".82">
+              <path d="M200 206C250 204 274 240 262 284C244 312 156 312 138 284C126 240 150 204 200 206Z"></path>
+              <ellipse cx="150" cy="166" rx="24" ry="10"></ellipse><ellipse cx="250" cy="166" rx="24" ry="10"></ellipse>
+            </g>
+          </g>
+
+          <g data-orecchie="a penzoloni" style={hide}>
+            {[1, -1].map((s) => (
+              <g data-rt-orecchio={s === 1 ? 's' : 'd'} transform={s === 1 ? undefined : 'matrix(-1 0 0 1 400 0)'}>
+                <g data-rt-perno>
+                  <path d="M138 106C90 92 54 132 48 196C44 246 62 288 88 290C116 288 118 236 122 196C124 166 132 134 138 106Z" fill="var(--m2)"></path>
+                  <path d="M100 126C78 150 68 190 72 236" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="7" stroke-linecap="round"></path>
+                </g>
+              </g>
+            ))}
+          </g>
+
+          <g data-tratto="Coccolone" style={hide} fill="#ff7d68" fill-opacity=".55"><ellipse cx="122" cy="232" rx="20" ry="13"></ellipse><ellipse cx="278" cy="232" rx="20" ry="13"></ellipse></g>
+
+          <!-- occhi: il bianco resta fermo, l'iride segue -->
+          <g data-rt-occhi>
+            {[150, 250].map((x) => (
+              <g data-rt-occhio>
+                <ellipse cx={x} cy="194" rx="21" ry="22" fill="#fff"></ellipse>
+                <g data-rt-iride>
+                  <circle cx={x} cy="195" r="16.5" fill="#5a3320"></circle>
+                  <circle cx={x} cy="195" r="10.5" fill={INK}></circle>
+                  <circle cx={x + 6} cy="188" r="5" fill="#fff"></circle>
+                </g>
+                <ellipse cx={x} cy="194" rx="21" ry="22" fill="none" stroke={INK} stroke-width="5"></ellipse>
+              </g>
+            ))}
+          </g>
+
+          <!-- bocca chiusa / aperta -->
+          <g data-bocca="chiusa" fill="none" stroke={INK} stroke-width="6" stroke-linecap="round">
+            <path d="M200 250V268M200 268C192 288 166 286 160 272M200 268C208 288 234 286 240 272"></path>
+          </g>
+          <g data-bocca="aperta" style={hide}>
+            <path d="M156 266Q200 290 244 266C244 306 224 326 200 326C176 326 156 306 156 266Z" fill="#4a1f2a" stroke={INK} stroke-width="5" stroke-linejoin="round"></path>
+            <path data-rt-lingua d="M178 294Q200 284 222 294V330Q222 354 200 354Q178 354 178 330Z" fill="#ff7d68" stroke={INK} stroke-width="5"></path>
+            <path d="M200 300V334" stroke="#db4734" stroke-width="4" stroke-linecap="round"></path>
+            <path d="M200 250V276" stroke={INK} stroke-width="6" stroke-linecap="round"></path>
+          </g>
+          <g data-rt-naso>
+            <path d="M172 224C172 212 228 212 228 224C228 242 212 254 200 254C188 254 172 242 172 224Z" fill={INK}></path>
+            <ellipse cx="188" cy="223" rx="8" ry="4" fill="#fff" fill-opacity=".55"></ellipse>
+          </g>
+          <!-- l'osso tra i denti -->
+          <g data-tratto="Goloso" style={hide}>
+            <path d="M140 284C126 272 108 284 114 298C102 308 114 326 130 318L270 318C286 326 298 308 286 298C292 284 274 272 260 284Z" fill="#fff5ec" stroke={INK} stroke-width="5" stroke-linejoin="round"></path>
+            <path d="M160 300H206" stroke={INK} stroke-opacity=".25" stroke-width="5" stroke-linecap="round"></path>
+          </g>
+        </g>
+      </g>
+
+      <!-- ═══ DAVANTI ═══ -->
+      <g data-scena="alimentazione" style={hide}>
+        <path d="M112 372C116 340 150 330 200 330S284 340 288 372Z" fill="#7a3b1e"></path>
+        <g fill="#a9582f"><circle cx="150" cy="356" r="13"></circle><circle cx="186" cy="346" r="14"></circle><circle cx="226" cy="350" r="13"></circle><circle cx="256" cy="360" r="11"></circle></g>
+        <path d="M92 366H308L328 424H72Z" fill="#2f9c9a" stroke={INK} stroke-width="5" stroke-linejoin="round"></path>
+      </g>
+      <g data-tratto="Coccolone" style={hide}>
+        <g data-rt-cuori fill="#db4734" stroke="#fff" stroke-width="4">
+          <path d="M58 96C38 80 34 58 48 52C56 48 62 56 62 62C64 54 74 50 80 57C88 68 74 86 58 96Z"></path>
+          <path d="M350 62C336 50 334 34 344 30C350 28 354 33 354 38C356 32 363 30 367 35C372 43 362 55 350 62Z"></path>
+        </g>
+      </g>
+      <g data-tratto="Vulcano" style={hide}>
+        <g stroke="#db4734" stroke-width="9" stroke-linecap="round" fill="none"><path d="M44 250Q26 232 42 214M28 268Q2 236 24 204M356 250Q374 232 358 214M372 268Q398 236 376 204"></path></g>
+      </g>
+
+      <!-- la foto vera, se la carica -->
+      <image data-rt-foto width="400" height="420" preserveAspectRatio="xMidYMid slice" style={hide}></image>
+    </svg>
+    <span class="rt-mirino" aria-hidden="true"></span>
+    <span class="rt-flash" data-rt-flash aria-hidden="true"></span>
+  </div>
+  <figcaption aria-hidden="true"><span data-rt-nome>chi sarà?</span></figcaption>
+  <span class="rt-timbro" data-rt-timbro aria-hidden="true">in posa!</span>
+</figure>

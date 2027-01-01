@@ -4,11 +4,12 @@ import Base from '../layouts/Base.astro';
 import ArrowIcon from '../components/ArrowIcon.astro';
 import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import InstagramIcon from '../components/InstagramIcon.astro';
+import RitrattoCane from '../components/RitrattoCane.astro';
 import Sticker from '../components/Sticker.astro';
 import Ticker from '../components/Ticker.astro';
 import insiemePhoto from '../assets/hero.jpg';
-import stkLunaPanchina from '../assets/stickers/luna-panchina.webp';
 import stkLunaMuso from '../assets/stickers/luna-muso.webp';
+import '../styles/ritratto.css';
 import {
   SITE_NAME,
   HAS_WA,
@@ -23,6 +24,7 @@ import {
   FACEBOOK_URL,
   ETSY_URL,
   NUTRITION_FORM_URL,
+  FORM_ENDPOINT,
 } from '../config';
 
 /* Contatti: il modulo "Scrivimi" in tre passi e, sotto, tutti i canali.
@@ -47,9 +49,28 @@ const servizi = [
   },
   {
     gruppo: 'Consulenze',
-    voci: ['Educazione', 'Alimentazione', 'Dog-sitting'].map((s) => ({ value: s, label: s })),
+    voci: [
+      ...['Educazione', 'Alimentazione', 'Dog-sitting'].map((s) => ({ value: s, label: s })),
+      { value: 'Altro / non so ancora', label: 'Altro, o non so ancora' },
+    ],
   },
 ];
+/* Il ritratto: i valori devono combaciare con MANTI e NOTE_TRATTI in
+   scripts/ritratto.ts e con data-orecchie in RitrattoCane.astro. */
+const orecchie = [
+  { v: 'Dritte', d: 'M6 20C4 12 5 5 8 2c4 2 7 7 8 12M26 20c2-8 1-15-2-18-4 2-7 7-8 12' },
+  { v: 'A metà', d: 'M7 20C5 13 6 8 9 6c4 1 6 4 7 8M9 6C5 6 1 9 1 13c4 1 8-1 10-5M25 20c2-7 1-12-2-14-4 1-6 4-7 8M23 6c4 0 8 3 8 7-4 1-8-1-10-5' },
+  { v: 'A penzoloni', d: 'M12 5C6 3 2 8 2 14c0 5 2 8 4 8 3 0 3-5 4-9M20 5c6-2 10 3 10 9 0 5-2 8-4 8-3 0-3-5-4-9M12 5h8' },
+];
+const manti = [
+  { v: 'Grigio', c: ['#8d9aa6', '#3c434c', '#f3ece2'] },
+  { v: 'Miele', c: ['#e3a04f', '#b87430', '#fbe6c4'] },
+  { v: 'Cioccolato', c: ['#7a4a2e', '#55301c', '#b98662'] },
+  { v: 'Bianco e nero', c: ['#fdf8f1', '#2b2629', '#ffffff'] },
+  { v: 'Nero focato', c: ['#37302f', '#1f1a1b', '#c98546'] },
+  { v: 'Crema', c: ['#f6e4c8', '#dcbf94', '#fffaf1'] },
+];
+const caratteri = ['Cucciolo', 'Anziano', 'Timido', 'Vulcano', 'Coccolone', 'Goloso'];
 ---
 <Base
   active="contatti"
@@ -62,29 +83,27 @@ const servizi = [
   ogImageWidth={1200}
   ogImageHeight={630}
 >
-  <!-- HERO: invito + modulo in un solo schermo -->
-  <section class="c-hero" data-paw-trail data-sticky-from>
+  <!-- HERO: invito + modulo. La polaroid si sviluppa risposta dopo risposta. -->
+  <section class="c-hero rt-hero" data-paw-trail data-sticky-from>
     <div class="container c-hero-grid">
       <div class="c-intro">
         <span class="eyebrow kicker-rule" data-intro style="--intro-d:0.02s;">Contatti</span>
         <h1 class="c-title intro-lines">
-          <span class="line"><span>Hai</span></span>
-          <span class="line"><span class="c-title-hl">domande?</span></span>
+          <span class="line"><span>Mettiti <span class="c-title-hl">in posa.</span></span></span>
         </h1>
-        <p class="lead" data-intro style="--intro-d:0.55s;">
-          Non esitare a contattarmi! Raccontami di te e del tuo cane: ti rispondo io, di persona.
+        <p class="lead" data-intro style="--intro-d:0.45s;">
+          Anzi, mettici il tuo cane. Raccontami chi è: mentre scrivi, il suo ritratto prende forma.
+          Poi ti rispondo io, di persona.
         </p>
-        <ol class="c-steps" data-intro style="--intro-d:0.7s;">
-          <li><b>1</b><span>Ti presenti<small>Come ti chiami.</small></span></li>
-          <li><b>2</b><span>Mi parli del tuo cane<small>Ti serve una foto, o un consiglio?</small></span></li>
-          <li><b>3</b><span>Ti ricontatto io<small>Per email, o come preferisci.</small></span></li>
-        </ol>
-        <Sticker src={stkLunaPanchina} width={260} rotate={-4} eager class="c-hero-dog" data-float />
       </div>
-      <div class="c-form-wrap" id="scrivimi" data-intro="card" style="--intro-d:0.35s;">
+      <div class="c-form-wrap rt-studio" id="scrivimi" data-rt-studio>
+        <span class="rt-soglia" data-rt-soglia aria-hidden="true"></span>
+        <div class="rt-side" data-intro style="--intro-d:0.3s;">
+          <div class="rt-box"><RitrattoCane /></div>
+          <p class="rt-note" data-rt-nota aria-hidden="true">come si chiama?</p>
+        </div>
         <Sticker src={stkLunaMuso} width={104} rotate={6} eager class="c-form-dog" />
-        <span class="c-form-note" aria-hidden="true">tre passi, due minuti ↓</span>
-        <div class="form-card">
+        <div class="form-card" data-intro="card" style="--intro-d:0.35s;">
           <form data-stepform novalidate name="scrivimi" method="POST" data-netlify="true" netlify-honeypot="bot-field">
             <input type="hidden" name="form-name" value="scrivimi" />
             <p class="hp-field" aria-hidden="true">
@@ -97,77 +116,143 @@ const servizi = [
               <span class="step-dot"></span>
             </div>
 
-            <!-- STEP 1 -->
+            <!-- STEP 1: il soggetto -->
             <div class="step-panel active">
               <span class="step-label">Passo 1 di 3</span>
-              <h2 class="step-q">Come ti chiami?</h2>
-              <div class="field">
-                <label for="f-nome">Nome e cognome</label>
-                <input id="f-nome" name="nome" type="text" autocomplete="name" placeholder="Es. Giulia Bianchi" required />
-                <span class="field-error">Scrivi il tuo nome per continuare.</span>
+              <h2 class="step-q">Chi c’è davanti all’obiettivo?</h2>
+              <div class="field rt-nome">
+                <label for="f-cane">Il nome del tuo cane</label>
+                <input id="f-cane" name="cane" type="text" autocomplete="off" maxlength="40" placeholder="Birba" required />
+                <span class="field-error">Mi serve il suo nome per cominciare.</span>
               </div>
+              <div data-rt-disegno class="rt-disegno">
+                <fieldset class="rt-set" data-rt-set>
+                  <legend>Le orecchie</legend>
+                  <div class="rt-opts">
+                    {
+                      orecchie.map((o) => (
+                        <label>
+                          <input type="radio" name="orecchie" value={o.v} />
+                          <span>
+                            <svg viewBox="0 0 32 24" aria-hidden="true"><path d={o.d} /></svg>
+                            {o.v}
+                          </span>
+                        </label>
+                      ))
+                    }
+                  </div>
+                </fieldset>
+                <fieldset class="rt-set" data-rt-set>
+                  <legend>Il manto <small>(quello che gli somiglia di più)</small></legend>
+                  <div class="rt-opts rt-manti">
+                    {
+                      manti.map((m) => (
+                        <label title={m.v}>
+                          <input type="radio" name="manto" value={m.v} aria-label={m.v} />
+                          <span style={`--a:${m.c[0]};--b:${m.c[1]};--c:${m.c[2]}`} />
+                        </label>
+                      ))
+                    }
+                  </div>
+                </fieldset>
+              </div>
+              {
+                FORM_ENDPOINT && (
+                  <div class="rt-foto">
+                    <label>
+                      <input type="file" accept="image/*" data-rt-foto-input aria-label="Carica una foto del tuo cane" />
+                      <span class="btn btn-ghost btn-sm">Ho una sua foto</span>
+                    </label>
+                    <button type="button" data-rt-foto-via hidden>Torna al disegno</button>
+                    <span data-rt-foto-msg role="status" />
+                    <input type="hidden" name="foto" data-rt-foto-campo />
+                  </div>
+                )
+              }
               <div class="step-nav">
                 <span></span>
                 <button type="button" class="btn" data-next>Continua <ArrowIcon size={15} /></button>
               </div>
             </div>
 
-            <!-- STEP 2 -->
+            <!-- STEP 2: la scena -->
             <div class="step-panel">
               <span class="step-label">Passo 2 di 3</span>
-              <h2 class="step-q">Parlami del tuo cane.</h2>
-              <div class="field">
-                <label for="f-servizio">Di cosa hai bisogno?</label>
-                <select id="f-servizio" name="servizio" data-servizio required>
-                  <option value="" disabled selected>Scegli…</option>
-                  {
-                    servizi.map((g) => (
-                      <optgroup label={g.gruppo}>
-                        {g.voci.map((v) => (
-                          <option value={v.value}>{v.label}</option>
+              <h2 class="step-q">Che cosa facciamo con <span data-nome-cane="il tuo cane">il tuo cane</span>?</h2>
+              <div class="field" role="radiogroup" aria-label="Di cosa hai bisogno?">
+                {
+                  servizi.map((g, gi) => (
+                    <fieldset class="rt-set">
+                      <legend>{g.gruppo}</legend>
+                      <div class="rt-opts">
+                        {g.voci.map((v, vi) => (
+                          <label>
+                            <input type="radio" name="servizio" value={v.value} id={gi + vi === 0 ? 'f-servizio' : undefined} required />
+                            <span>{v.label}</span>
+                          </label>
                         ))}
-                      </optgroup>
-                    ))
-                  }
-                  <option value="Altro / non so ancora">Altro / non so ancora</option>
-                </select>
-                <span class="field-error">Scegli un'opzione: “Altro” va benissimo.</span>
+                      </div>
+                    </fieldset>
+                  ))
+                }
+                <span class="field-error">Scegline una: “non so ancora” va benissimo.</span>
               </div>
-              <div class="field">
-                <label for="f-animale">Chi è e che cosa hai in mente</label>
-                <textarea
-                  id="f-animale"
-                  name="animale"
-                  rows="4"
-                  placeholder="Nome, età, carattere. Poi la foto che vorresti e dove, oppure cosa vorresti migliorare: passeggiate, richiamo, pappa…"
-                  required></textarea>
-                <span class="field-error">Due righe bastano: mi aiutano a prepararmi.</span>
-              </div>
-              <p class="field-hint" data-nutrition-hint hidden>
+              <p class="field-hint" data-nutrition-hint hidden style="margin:0 0 16px;">
                 Per il piano alimentare c'è anche il
                 <a class="text-link" href={NUTRITION_FORM_URL} target="_blank" rel="noopener">modulo dedicato</a>,
                 più dettagliato.
               </p>
+              <fieldset class="rt-set">
+                <legend>Che tipo è? <small>(anche più di uno, o nessuno)</small></legend>
+                <div class="rt-opts">
+                  {
+                    caratteri.map((c) => (
+                      <label>
+                        <input type="checkbox" name="carattere" value={c} />
+                        <span>{c}</span>
+                      </label>
+                    ))
+                  }
+                </div>
+              </fieldset>
               <div class="step-nav">
                 <button type="button" class="btn btn-ghost" data-prev>Indietro</button>
                 <button type="button" class="btn" data-next>Continua <ArrowIcon size={15} /></button>
               </div>
             </div>
 
-            <!-- STEP 3 -->
+            <!-- STEP 3: chi scrive -->
             <div class="step-panel">
               <span class="step-label">Passo 3 di 3</span>
-              <h2 class="step-q">Come ti ricontatto?</h2>
+              <h2 class="step-q">E tu, chi sei?</h2>
               <div class="field">
-                <label for="f-email">Email</label>
-                <input id="f-email" name="email" type="email" autocomplete="email" placeholder="nome@esempio.it" required />
-                <span class="field-error">Serve un'email valida per risponderti.</span>
+                <label for="f-nome">Il tuo nome</label>
+                <input id="f-nome" name="nome" type="text" autocomplete="name" placeholder="Es. Giulia Bianchi" required />
+                <span class="field-error">Scrivi il tuo nome, così so con chi parlo.</span>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="f-email">Email</label>
+                  <input id="f-email" name="email" type="email" autocomplete="email" placeholder="nome@esempio.it" required />
+                  <span class="field-error">Serve un'email valida per risponderti.</span>
+                </div>
+                <div class="field">
+                  <label for="f-tel">
+                    Telefono <span style="font-weight:400; color:var(--ink-mute);">(facoltativo)</span>
+                  </label>
+                  <input id="f-tel" name="telefono" type="tel" autocomplete="tel" placeholder="+39 3xx xxx xxxx" />
+                  <span class="field-error">Controlla il numero: sembra troppo corto.</span>
+                </div>
               </div>
               <div class="field">
-                <label for="f-tel">
-                  Telefono <span style="font-weight:400; color:var(--ink-mute);">(facoltativo)</span>
+                <label for="f-animale">
+                  Vuoi dirmi altro? <span style="font-weight:400; color:var(--ink-mute);">(facoltativo)</span>
                 </label>
-                <input id="f-tel" name="telefono" type="tel" autocomplete="tel" placeholder="+39 3xx xxx xxxx" />
+                <textarea
+                  id="f-animale"
+                  name="animale"
+                  rows="3"
+                  placeholder="La foto che vorresti, dove abiti, quello che lo spaventa, cosa vorresti migliorare…"></textarea>
               </div>
               <div class="step-nav">
                 <button type="button" class="btn btn-ghost" data-prev>Indietro</button>
@@ -175,7 +260,7 @@ const servizi = [
                   HAS_WA ? (
                     <button type="submit" class="btn">Invia su WhatsApp <WhatsAppIcon size={16} /></button>
                   ) : (
-                    <button type="submit" class="btn">Invia <ArrowIcon size={15} /></button>
+                    <button type="submit" class="btn">Scatta e invia <ArrowIcon size={15} /></button>
                   )
                 }
               </div>
@@ -209,11 +294,12 @@ const servizi = [
                   </>
                 ) : (
                   <p style="max-width:420px;">
-                    Grazie! Il tuo messaggio è arrivato: ti rispondo io il prima possibile. Intanto,
+                    Grazie! Il tuo messaggio su <b data-nome-cane="il tuo cane">il tuo cane</b> è arrivato: ti rispondo io il prima possibile. Intanto,
                     passa a salutare Luna su <a class="text-link" href={IG_URL} target="_blank" rel="noopener">Instagram</a>.
                   </p>
                 )
               }
+              <button type="button" class="btn btn-ghost" data-rt-salva>Salva la polaroid</button>
             </div>
           </form>
         </div>
@@ -272,3 +358,15 @@ const servizi = [
     </div>
   </section>
 </Base>
+
+<!-- Senza JavaScript: tutti i passi aperti, niente ritratto né pulsanti che non farebbero nulla. -->
+<noscript>
+  <style is:inline>
+    .step-panel { display: flex; }
+    .rt-side, .steps-head, .step-label, .rt-foto, [data-next], [data-prev], [data-rt-salva] { display: none !important; }
+  </style>
+</noscript>
+
+<script>
+  import '../scripts/ritratto';
+</script>

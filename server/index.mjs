@@ -12,11 +12,12 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { handleForm } from './form-handler.mjs';
+import { handleForm, sesConfig } from './form-handler.mjs';
 
 const ROOT = path.resolve(fileURLToPath(new URL('.', import.meta.url)), '..', 'dist');
 const PORT = Number(process.env.PORT) || 3000;
-const MAX_BODY = 64 * 1024;
+// Il modulo può portare la foto del cane (JPEG in base64, rimpicciolita dal browser).
+const MAX_BODY = 1024 * 1024;
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -144,5 +145,12 @@ const server = http.createServer((req, res) => {
   res.writeHead(404, SECURITY).end('Not found');
 });
 
-server.listen(PORT, () => console.log(`[server] in ascolto su :${PORT} (dist: ${ROOT})`));
+server.listen(PORT, () => {
+  console.log(`[server] in ascolto su :${PORT} (dist: ${ROOT})`);
+  const { region, from, to, dryRun } = sesConfig();
+  const manca = [!region && 'AWS_REGION', !from && 'SES_FROM', !to.length && 'SES_TO', !process.env.AWS_ACCESS_KEY_ID && 'AWS_ACCESS_KEY_ID', !process.env.AWS_SECRET_ACCESS_KEY && 'AWS_SECRET_ACCESS_KEY'].filter(Boolean);
+  if (dryRun) console.log('[form] SES_DRY_RUN=true: le email NON partono, finiscono solo nei log');
+  else if (manca.length) console.warn(`[form] manca: ${manca.join(', ')} → il modulo non può inviare`);
+  else console.log(`[form] SES pronto: regione ${region}, mittente ${from}`);
+});
 for (const sig of ['SIGTERM', 'SIGINT']) process.on(sig, () => server.close(() => process.exit(0)));
