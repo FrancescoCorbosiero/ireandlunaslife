@@ -134,6 +134,23 @@ L'email arriva a Irene con Reply-To = l'email di chi scrive (e un bottone "Rispo
 WhatsApp" se ha lasciato il telefono). Se l'invio fallisce, il sito propone un'email già
 compilata. La logica è in `server/form-handler.mjs`.
 
+**La polaroid del modulo** (`/contatti`): mentre si risponde, il ritratto del cane prende forma.
+Disegno in `src/components/RitrattoCane.astro`, comportamento in `src/scripts/ritratto.ts`, stile
+in `src/styles/ritratto.css`. Nessuna libreria in più. Chi vuole carica una foto vera: il browser
+la rimpicciolisce (e toglie i dati GPS) e arriva dentro l'email. Con Netlify Forms, cioè senza
+`PUBLIC_FORM_ENDPOINT`, il caricamento della foto non compare.
+
+**Se il modulo non invia:** i log dicono che cosa correggere (righe `[form]`).
+
+```bash
+docker compose logs web | grep "\[form\]"
+docker compose exec web node server/check-ses.mjs --invia   # controlla SES e manda una prova
+```
+
+Le chiavi AWS valgono per tutti i siti dell'account, ma SES accetta solo mittenti **verificati in
+quella regione**: `AWS_REGION` deve essere la regione in cui è verificato il dominio di `SES_FROM`.
+Dopo aver cambiato `.env` serve `docker compose up -d`: un `restart` non lo rilegge.
+
 **Configurare SES (una volta):** verifica il dominio `ireandlunaslife.it` in SES (DKIM, SPF,
 DMARC), esci dalla sandbox, crea un utente IAM con il solo permesso `ses:SendEmail`, poi copia
 `.env.example` in `.env` e compila regione, chiavi, `SES_FROM` e `SES_TO`. Con

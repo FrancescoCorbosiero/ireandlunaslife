@@ -1,0 +1,114 @@
+/* =====================================================================
+   Contatti: il modulo con la polaroid che si sviluppa.
+   Solo questa pagina. Markup in components/RitrattoCane.astro, logica in
+   scripts/ritratto.ts. Usa i token di brand.css.
+   ===================================================================== */
+
+/* ── Impaginazione: titolo in alto, sotto polaroid + scheda ───────── */
+/* clip e non hidden: dentro hidden la polaroid non potrebbe restare fissa. */
+.rt-hero.c-hero { overflow: clip; }
+.rt-hero .c-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+.rt-hero .c-intro { gap: 16px; }
+.rt-studio { position: relative; display: grid; gap: 0; scroll-margin-top: 96px; }
+.rt-soglia { position: absolute; top: 0; left: 0; width: 1px; height: 90px; pointer-events: none; }
+.rt-studio .form-card { position: relative; z-index: 1; }
+.rt-side { position: relative; z-index: 2; display: flex; align-items: center; gap: 18px; margin-bottom: -26px; padding-left: 10px; }
+.rt-studio .form-card { padding-top: 52px; }
+.rt-studio .rt-note { position: relative; margin: 0 0 24px; max-width: 9.5em; font-family: var(--script); font-size: 21px; line-height: 1.35; color: var(--coral-deep); rotate: -3deg; }
+
+/* ── La polaroid ──────────────────────────────────────────────────── */
+.rt-pol { position: relative; flex-shrink: 0; width: 176px; margin: 0; padding: 9px 9px 0; background: #fff; border: var(--line);
+  box-shadow: 6px 6px 0 var(--ink); rotate: -3deg; transform-origin: 50% 0; }
+.rt-pol::before { content: ""; position: absolute; z-index: 3; top: -13px; left: 50%; width: 84px; height: 25px; translate: -50% 0; rotate: 3deg;
+  background: var(--sun); opacity: 0.85; }
+.rt-photo { position: relative; overflow: hidden; aspect-ratio: 400 / 420; background: #2c2a26; cursor: pointer; }
+.rt-photo svg { display: block; width: 100%; height: 100%; }
+/* Lo sviluppo: da lastra pallida a colori pieni. --sv va da 0 a 1. */
+.has-motion .rt-photo svg, .rt-photo svg { filter: saturate(calc(0.25 + 0.75 * var(--sv, 1))) contrast(calc(0.62 + 0.38 * var(--sv, 1))) brightness(calc(1.18 - 0.18 * var(--sv, 1))) sepia(calc(0.35 - 0.35 * var(--sv, 1)));
+  transition: filter 1.1s ease; }
+.rt-pol figcaption { display: grid; grid-template-columns: 100%; place-items: center; height: 42px; padding: 0 4px; font-family: var(--script); font-size: 19px; line-height: 1;
+  color: var(--ink); white-space: nowrap; overflow: hidden; }
+.rt-pol figcaption span { display: block; width: max-content; padding: 6px 4px; transform-origin: 50% 50%; }
+.rt-pol figcaption .is-vuoto { opacity: 0.42; }
+/* Il mirino: quattro angoli che stringono quando si tocca un campo. */
+.rt-mirino { position: absolute; inset: 13%; opacity: 0; scale: 1.18; transition: opacity 0.25s ease, scale 0.45s cubic-bezier(0.34, 1.6, 0.64, 1); pointer-events: none;
+  --c: #fff; background:
+    linear-gradient(var(--c) 0 0) 0 0 / 18% 3px, linear-gradient(var(--c) 0 0) 0 0 / 3px 18%,
+    linear-gradient(var(--c) 0 0) 100% 0 / 18% 3px, linear-gradient(var(--c) 0 0) 100% 0 / 3px 18%,
+    linear-gradient(var(--c) 0 0) 0 100% / 18% 3px, linear-gradient(var(--c) 0 0) 0 100% / 3px 18%,
+    linear-gradient(var(--c) 0 0) 100% 100% / 18% 3px, linear-gradient(var(--c) 0 0) 100% 100% / 3px 18%;
+  background-repeat: no-repeat; filter: drop-shadow(0 1px 1px rgba(33, 26, 28, 0.6)); }
+.rt-studio:has(:is(input[type="text"], input[type="email"], input[type="tel"], textarea):focus) .rt-mirino { opacity: 0.95; scale: 1; }
+.rt-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+.rt-timbro { position: absolute; z-index: 4; right: -16px; bottom: 30px; padding: 6px 13px; border: 3px solid var(--coral-deep); border-radius: 8px; background: rgba(255, 245, 236, 0.94);
+  color: var(--coral-deep); font-family: var(--poster); font-size: 19px; text-transform: uppercase; letter-spacing: 0.04em; rotate: -11deg; visibility: hidden; }
+.is-inviato .rt-timbro { visibility: visible; }
+
+/* ── Campi: nome grande, scelte a tessere ─────────────────────────── */
+.brand .rt-nome input { padding: 2px 2px 8px; border: 0; border-bottom: 4px solid var(--ink); border-radius: 0; background: transparent; box-shadow: none;
+  font-family: var(--script); font-size: clamp(30px, 5vw, 42px); line-height: 1.4; color: var(--coral-deep); }
+.brand .rt-nome input:focus { border-color: var(--coral); background: transparent; box-shadow: none; }
+.brand .rt-nome input.invalid { background: transparent; }
+.rt-nome input::placeholder { color: rgba(33, 26, 28, 0.24); }
+.rt-set { min-width: 0; margin: 0 0 18px; padding: 0; border: 0; }
+.rt-set legend { padding: 0; margin-bottom: 9px; font-size: 14px; font-weight: 700; color: var(--ink); }
+.rt-set legend small { font-size: 13px; font-weight: 400; color: var(--ink-mute); }
+.rt-opts { display: flex; flex-wrap: wrap; gap: 9px; }
+.brand .rt-opts label { position: relative; display: inline-flex; margin: 0; font-weight: 700; }
+.brand .rt-opts input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+.rt-opts label > span { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 15px; border: 2px solid var(--ink); border-radius: var(--r-pill);
+  background: var(--bg-paper); font-size: 15px; line-height: 1.15; transition: translate 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease; }
+.rt-opts label:hover > span { background: var(--aqua-mist); }
+.rt-opts input:checked + span { background: var(--sun); translate: -2px -2px; box-shadow: 4px 4px 0 var(--ink); }
+.rt-opts input:focus-visible + span { outline: 3px solid var(--coral-deep); outline-offset: 3px; }
+.rt-opts svg { width: 26px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.rt-manti label > span { width: 48px; min-height: 48px; padding: 0; overflow: hidden; border-radius: 50%; background: linear-gradient(115deg, var(--a) 0 46%, var(--b) 46% 74%, var(--c) 74%); }
+.rt-manti label:hover > span { background: linear-gradient(115deg, var(--a) 0 46%, var(--b) 46% 74%, var(--c) 74%); }
+.rt-manti input:checked + span { background: linear-gradient(115deg, var(--a) 0 46%, var(--b) 46% 74%, var(--c) 74%); box-shadow: 0 0 0 3px var(--bg-paper), 0 0 0 6px var(--coral-deep); translate: none; }
+.rt-foto { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 2px; font-size: 14.5px; color: var(--ink-soft); }
+.brand .rt-foto label { position: relative; display: inline-flex; margin: 0; }
+.brand .rt-foto input { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; opacity: 0; cursor: pointer; }
+.rt-foto input:focus-visible + .btn { outline: 3px solid var(--coral-deep); outline-offset: 3px; }
+.rt-foto [data-rt-foto-via] { padding: 10px 4px; border: 0; background: none; font: inherit; font-weight: 700; color: var(--coral-deep); text-decoration: underline; cursor: pointer; }
+.rt-foto [data-rt-foto-msg] { flex-basis: 100%; font-size: 13.5px; color: var(--ink-mute); }
+.rt-foto [data-rt-foto-msg]:empty { display: none; }
+.rt-disegno[hidden] { display: none; }
+.rt-hero .step-q { margin-bottom: 20px; }
+.rt-hero .step-q [data-nome-cane] { color: var(--coral-deep); overflow-wrap: anywhere; }
+
+/* ── Da 900px: polaroid grande a sinistra, scheda a destra ────────── */
+@media (min-width: 900px) {
+  .rt-hero.c-hero { display: block; min-height: 0; padding: 34px 0 76px; }
+  .rt-hero .c-intro { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 12px 48px; }
+  .rt-hero .c-intro .eyebrow { grid-column: 1 / -1; justify-self: start; }
+  .rt-hero .c-title { font-size: clamp(56px, 6vw, 92px); white-space: nowrap; }
+  .rt-hero .c-intro .lead { max-width: 27em; margin: 0 0 4px; }
+  .rt-hero .c-hero-grid { gap: 62px; }
+  .rt-studio { grid-template-columns: minmax(300px, 0.72fr) minmax(0, 1fr); align-items: start; gap: 60px; }
+  .rt-box { width: 100%; display: grid; justify-items: center; }
+  .rt-side { position: sticky; top: 104px; flex-direction: column; gap: 26px; margin: 8px 0 0; padding: 0; }
+  .rt-pol { width: min(100%, 368px); padding: 15px 15px 0; box-shadow: 9px 9px 0 var(--ink); }
+  .rt-pol::before { width: 124px; height: 32px; top: -18px; }
+  .rt-pol figcaption { height: 76px; font-size: 33px; }
+  .rt-timbro { right: -26px; bottom: 62px; font-size: 30px; padding: 8px 18px; border-width: 4px; }
+  .rt-studio .rt-note { max-width: none; margin: 0; font-size: 25px; text-align: center; }
+  .rt-studio .form-card { padding-top: clamp(24px, 4vw, 42px); }
+}
+@media (max-width: 899px) {
+  .rt-studio .c-form-dog { display: none; }
+  /* Il ritratto in miniatura, fisso in cima mentre si compila. L'altezza nel
+     flusso non cambia: si riduce solo il disegno, quindi la pagina non salta. */
+  .rt-side { position: sticky; top: 0; z-index: 5; pointer-events: none; transition: top 0.35s ease; }
+  .rt-side :is(.rt-photo) { pointer-events: auto; }
+  body:has(.site-header:not(.is-hidden)) .is-mini .rt-side { top: 72px; }
+  .rt-side::before { content: ""; position: absolute; z-index: -1; top: 0; left: -40px; right: -40px; height: 112px; background: var(--bg-milk);
+    border-bottom: var(--line); opacity: 0; transition: opacity 0.2s ease; }
+  .is-mini .rt-side::before { opacity: 1; }
+  .rt-box { transform-origin: 0 0; transition: transform 0.4s cubic-bezier(0.34, 1.3, 0.64, 1); }
+  .is-mini .rt-box { transform: translate(6px, 7px) scale(0.43); }
+  .rt-studio.is-mini .rt-note { position: absolute; top: 0; left: 104px; right: 0; display: flex; align-items: center; height: 108px; max-width: none; margin: 0; font-size: 20px; }
+  .rt-studio .form-card { scroll-margin-top: 190px; }
+  .is-inviato .form-card { padding-top: 46px; }
+}
+@media (max-width: 360px) { .rt-pol { width: 150px; } .rt-studio .rt-note { font-size: 18px; } }
+@media (prefers-reduced-motion: reduce) { .rt-photo svg, .rt-mirino, .rt-box, .rt-side, .rt-note, .rt-opts label > span { transition: none !important; } }
