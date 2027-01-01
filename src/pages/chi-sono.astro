@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import ArrowIcon from '../components/ArrowIcon.astro';
 import Sticker from '../components/Sticker.astro';
-import { IG_HANDLE, IG_URL, SITE_NAME, SITE_TAGLINE, OWNER_NAME, TEAM_BRANCO_URL, CERTIFIED_SINCE } from '../config';
+import { IG_HANDLE, IG_URL, SITE_NAME, SITE_TAGLINE, OWNER_NAME, CERTIFIED_SINCE } from '../config';
 import { assetImage } from '../lib/images';
 import selfiePhoto from '../assets/irene-luna-selfie.jpg';
 import heroPhoto from '../assets/hero.jpg';
@@ -45,11 +45,17 @@ const tappe = [
     tone: 'blush',
   },
   {
+    when: 'Oggi',
+    title: 'Dietro l’obiettivo',
+    body: 'Metto insieme le due cose: quello che so dei cani e la voglia di raccontarli con le foto. E quando riesco a stare in silenzio abbastanza, anche gli uccelli.',
+    tone: 'paper',
+  },
+  {
     when: 'Con te',
     title: 'Il prossimo passo',
-    body: 'Un percorso su misura per te e il tuo cane: educazione, alimentazione o dog-sitting.',
+    body: 'Uno shooting con il tuo cane, oppure un percorso su misura per voi due: educazione, alimentazione o dog-sitting.',
     tone: 'coral',
-    link: { href: '/contatti#scrivimi', label: 'Prenota una consulenza' },
+    link: { href: '/contatti?servizio=shooting#scrivimi', label: 'Prenota uno shooting' },
   },
 ];
 
@@ -68,9 +74,9 @@ const w = (img: ImageMetadata, list: number[]) => [...new Set(list.map((x) => Ma
   active="chi-sono"
   ogType="article"
   title={`Chi sono · ${SITE_NAME}`}
-  description="Sono Irene Bellapianta, educatrice cinofila certificata APNEC. La mia storia: da Rocky, il mio barboncino d'infanzia, a Luna, la mia compagna di avventure."
+  description="Sono Irene Bellapianta, fotografa di cani ed educatrice cinofila certificata APNEC. La mia storia: da Rocky, il mio barboncino d'infanzia, a Luna."
   ogTitle={`Chi sono · ${SITE_NAME}`}
-  ogDescription="Da Rocky a Luna: come sono diventata educatrice cinofila."
+  ogDescription="Da Rocky a Luna: la storia di chi sta dietro l’obiettivo."
   ogImage="/assets/chi-sono.jpg"
   ogImageAlt="Irene seduta accanto a Luna su una terrazza al tramonto"
   ogImageWidth={1440}
@@ -87,22 +93,22 @@ const w = (img: ImageMetadata, list: number[]) => [...new Set(list.map((x) => Ma
           <span class="line"><span>Bellapianta</span></span>
         </h1>
         <p class="cs-role" data-intro style="--intro-d:0.5s;">
-          Educatrice cinofila certificata APNEC, con Luna sempre al fianco
+          Fotografa di cani ed educatrice cinofila certificata APNEC, con Luna sempre al fianco
         </p>
         <p class="lead" data-intro style="--intro-d:0.65s;">
           Grazie a Luna, ai miei studi e alla passione che mi accompagna da sempre, oggi aiuto altri
-          binomi a trovare quella sintonia speciale che trasforma la relazione tra cane e proprietario.
+          binomi a trovare quella sintonia speciale tra cane e proprietario. E quando c’è, la fotografo.
         </p>
         <ul class="cs-creds" data-intro style="--intro-d:0.8s;">
           <li><b>{CERTIFIED_SINCE}</b><span>diploma di educatrice cinofila</span></li>
           <li><b>APNEC</b><span>certificazione professionale</span></li>
-          <li><b>Branco</b><span>parte del Team Branco</span></li>
+          <li><b>Foto</b><span>shooting per cani in Lombardia</span></li>
         </ul>
         <div class="cs-ctas" data-intro style="--intro-d:0.95s;">
-          <a class="btn btn-lg" href="/contatti#scrivimi">
-            Prenota una consulenza <ArrowIcon size={16} />
+          <a class="btn btn-lg" href="/contatti?servizio=shooting#scrivimi">
+            Prenota uno shooting <ArrowIcon size={16} />
           </a>
-          <a class="btn btn-ghost-milk btn-lg" href="/consulenze">Le consulenze</a>
+          <a class="btn btn-ghost-milk btn-lg" href="/portfolio">Guarda le foto</a>
         </div>
       </div>
       <!-- Parallax (data-speed) sul contenitore: la cornice ha la sua intro
@@ -232,7 +238,7 @@ const w = (img: ImageMetadata, list: number[]) => [...new Set(list.map((x) => Ma
   <section class="cs-cta" aria-labelledby="cs-cta-title">
     <div class="container cs-cta-grid">
       <div class="cs-cta-copy">
-        <span class="eyebrow">Educazione · alimentazione · dog-sitting</span>
+        <span class="eyebrow">Shooting · consulenze · birdwatching</span>
         <h2 class="cs-cta-title" id="cs-cta-title" data-split="pop">
           Raccontami il <span class="script">tuo cane.</span>
         </h2>
@@ -240,8 +246,8 @@ const w = (img: ImageMetadata, list: number[]) => [...new Set(list.map((x) => Ma
           Scrivimi e iniziamo a conoscerci. Nel frattempo, ci vediamo su Instagram.
         </p>
         <div class="cta-row">
-          <a class="btn btn-lg btn-dark" href="/contatti#scrivimi">Prenota una consulenza</a>
-          <a class="btn btn-ghost btn-lg" href={TEAM_BRANCO_URL} target="_blank" rel="noopener">Team Branco</a>
+          <a class="btn btn-lg btn-dark" href="/contatti#scrivimi">Scrivimi</a>
+          <a class="btn btn-ghost btn-lg" href="/shooting">Guarda gli shooting</a>
         </div>
       </div>
       <aside class="ig-card" data-tilt aria-label="Il profilo Instagram di Irene e Luna">
@@ -263,7 +269,7 @@ const w = (img: ImageMetadata, list: number[]) => [...new Set(list.map((x) => Ma
               <path d="M12 21.5S1.5 15 1.5 7.6C1.5 4 4.2 1.5 7.3 1.5c2 0 3.7 1 4.7 2.6 1-1.6 2.7-2.6 4.7-2.6 3.1 0 5.8 2.5 5.8 6.1C22.5 15 12 21.5 12 21.5Z"></path>
             </svg>
           </button>
-          <span>Educazione, alimentazione e le avventure di tutti i giorni con Luna.</span>
+          <span>Foto, consigli e le avventure di tutti i giorni con Luna.</span>
         </div>
       </aside>
     </div>

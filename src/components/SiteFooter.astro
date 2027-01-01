@@ -15,7 +15,6 @@ import {
   TIKTOK_URL,
   FACEBOOK_URL,
   ETSY_URL,
-  TEAM_BRANCO_URL,
 } from '../config';
 import WhatsAppIcon from './WhatsAppIcon.astro';
 import lunaMuso from '../assets/stickers/luna-muso.webp';
@@ -38,8 +37,8 @@ const wordmark = ['ire & luna’s', 'life'];
           <span class="n">{SITE_NAME}</span>
         </a>
         <p>
-          {OWNER_NAME}, educatrice cinofila certificata APNEC. Educazione, alimentazione e
-          dog-sitting, con Luna sempre in prima fila.
+          {OWNER_NAME}, fotografa di cani in Lombardia ed educatrice cinofila certificata APNEC.
+          Shooting, birdwatching e consulenze, con Luna sempre in prima fila.
         </p>
         <div class="footer-ctas">
           <a class="btn btn-milk btn-sm" href="/contatti#scrivimi">Contattami</a>
@@ -49,9 +48,7 @@ const wordmark = ['ire & luna’s', 'life'];
                 <WhatsAppIcon size={15} /> WhatsApp
               </a>
             ) : (
-              <a class="btn btn-ghost-milk btn-sm" href={TEAM_BRANCO_URL} target="_blank" rel="noopener">
-                Team Branco
-              </a>
+              <a class="btn btn-ghost-milk btn-sm" href="/portfolio">Guarda le foto</a>
             )
           }
         </div>
@@ -60,8 +57,11 @@ const wordmark = ['ire & luna’s', 'life'];
         <div class="footer-col">
           <h5>Sito</h5>
           <a href="/">Home</a>
-          <a href="/chi-sono">Chi sono</a>
+          <a href="/portfolio">Portfolio</a>
+          <a href="/shooting">Shooting</a>
+          <a href="/birdwatching">Birdwatching</a>
           <a href="/consulenze">Consulenze</a>
+          <a href="/chi-sono">Chi sono</a>
           <a href="/blog">Blog</a>
           <a href="/contatti">Contatti</a>
           <a href="/rss.xml">Feed RSS</a>
@@ -78,7 +78,6 @@ const wordmark = ['ire & luna’s', 'life'];
           <h5>Contatti</h5>
           <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
           {HAS_WA && <a href={`tel:${PHONE}`}>{PHONE_DISPLAY}</a>}
-          <a href={TEAM_BRANCO_URL} target="_blank" rel="noopener">Team Branco</a>
         </div>
       </div>
     </div>
@@ -99,6 +98,6 @@ const wordmark = ['ire & luna’s', 'life'];
   </div>
   <div class="container footer-bottom">
     <span>© {year} {OWNER_NAME} · {SITE_NAME}</span>
-    <span>Educazione cinofila · Alimentazione · Dog-sitting</span>
+    <span>Fotografia di cani · Birdwatching · Educazione cinofila</span>
   </div>
 </footer>

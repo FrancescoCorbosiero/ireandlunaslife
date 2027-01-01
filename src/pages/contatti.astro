@@ -6,7 +6,7 @@ import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import InstagramIcon from '../components/InstagramIcon.astro';
 import Sticker from '../components/Sticker.astro';
 import Ticker from '../components/Ticker.astro';
-import teamBranco from '../assets/team-branco.png';
+import insiemePhoto from '../assets/hero.jpg';
 import stkLunaPanchina from '../assets/stickers/luna-panchina.webp';
 import stkLunaMuso from '../assets/stickers/luna-muso.webp';
 import {
@@ -22,7 +22,6 @@ import {
   TIKTOK_URL,
   FACEBOOK_URL,
   ETSY_URL,
-  TEAM_BRANCO_URL,
   NUTRITION_FORM_URL,
 } from '../config';
 
@@ -30,13 +29,32 @@ import {
    Senza numero WhatsApp (config.ts) il modulo arriva per email (AWS SES o
    Netlify Forms, vedi FORM_ENDPOINT) con il ripiego mailto; con il numero
    torna il flusso WhatsApp-first della codebase originale. */
-const ticker = ['Scrivimi', 'Educazione', 'Alimentazione', 'Dog-sitting', 'Ti rispondo io'];
-const servizi = ['Educazione', 'Alimentazione', 'Dog-sitting', 'Altro / non so ancora'];
+const ticker = ['Scrivimi', 'Shooting', 'Educazione', 'Alimentazione', 'Dog-sitting', 'Ti rispondo io'];
+/* Le voci del modulo. Il valore è quello che Irene legge nell'email; i link
+   con ?servizio=… preselezionano la prima voce che comincia così (site.ts):
+   ?servizio=ritratto, ?servizio=in+azione, ?servizio=educazione… Il
+   suggerimento sul piano alimentare dipende dal valore 'Alimentazione'. */
+const servizi = [
+  {
+    gruppo: 'Shooting',
+    voci: [
+      { value: 'Shooting (da decidere insieme)', label: 'Uno shooting, lo decidiamo insieme' },
+      { value: 'Ritratto (shooting)', label: 'Ritratto' },
+      { value: 'In azione (shooting)', label: 'In azione' },
+      { value: 'A sei zampe (shooting)', label: 'A sei zampe' },
+      { value: 'Passeggiata fotografica', label: 'Passeggiata fotografica' },
+    ],
+  },
+  {
+    gruppo: 'Consulenze',
+    voci: ['Educazione', 'Alimentazione', 'Dog-sitting'].map((s) => ({ value: s, label: s })),
+  },
+];
 ---
 <Base
   active="contatti"
   title={`Contatti · ${SITE_NAME}`}
-  description="Scrivi a Irene Bellapianta, educatrice cinofila APNEC: educazione, alimentazione su misura e dog-sitting. Modulo, email e Instagram."
+  description="Scrivi a Irene Bellapianta per uno shooting con il tuo cane in Lombardia o per una consulenza cinofila. Modulo, email e Instagram: ti rispondo io."
   ogTitle={`Contatti · ${SITE_NAME}`}
   ogDescription="Hai domande? Non esitare a contattarmi!"
   ogImage="/assets/og-home.jpg"
@@ -58,7 +76,7 @@ const servizi = ['Educazione', 'Alimentazione', 'Dog-sitting', 'Altro / non so a
         </p>
         <ol class="c-steps" data-intro style="--intro-d:0.7s;">
           <li><b>1</b><span>Ti presenti<small>Come ti chiami.</small></span></li>
-          <li><b>2</b><span>Mi parli del tuo cane<small>E di cosa vorresti migliorare.</small></span></li>
+          <li><b>2</b><span>Mi parli del tuo cane<small>Ti serve una foto, o un consiglio?</small></span></li>
           <li><b>3</b><span>Ti ricontatto io<small>Per email, o come preferisci.</small></span></li>
         </ol>
         <Sticker src={stkLunaPanchina} width={260} rotate={-4} eager class="c-hero-dog" data-float />
@@ -102,17 +120,26 @@ const servizi = ['Educazione', 'Alimentazione', 'Dog-sitting', 'Altro / non so a
                 <label for="f-servizio">Di cosa hai bisogno?</label>
                 <select id="f-servizio" name="servizio" data-servizio required>
                   <option value="" disabled selected>Scegli…</option>
-                  {servizi.map((s) => <option value={s}>{s}</option>)}
+                  {
+                    servizi.map((g) => (
+                      <optgroup label={g.gruppo}>
+                        {g.voci.map((v) => (
+                          <option value={v.value}>{v.label}</option>
+                        ))}
+                      </optgroup>
+                    ))
+                  }
+                  <option value="Altro / non so ancora">Altro / non so ancora</option>
                 </select>
                 <span class="field-error">Scegli un'opzione: “Altro” va benissimo.</span>
               </div>
               <div class="field">
-                <label for="f-animale">Chi è e qual è la situazione</label>
+                <label for="f-animale">Chi è e che cosa hai in mente</label>
                 <textarea
                   id="f-animale"
                   name="animale"
                   rows="4"
-                  placeholder="Nome, razza, età. Cosa vorresti migliorare: passeggiate, richiamo, pappa, convivenza…"
+                  placeholder="Nome, età, carattere. Poi la foto che vorresti e dove, oppure cosa vorresti migliorare: passeggiate, richiamo, pappa…"
                   required></textarea>
                 <span class="field-error">Due righe bastano: mi aiutano a prepararmi.</span>
               </div>
@@ -238,17 +265,10 @@ const servizi = ['Educazione', 'Alimentazione', 'Dog-sitting', 'Altro / non so a
           <li><a class="pill pill-coral" href={ETSY_URL} target="_blank" rel="noopener">Il negozio Etsy</a></li>
         </ul>
       </div>
-      <a class="team-card team-card--stack" href={TEAM_BRANCO_URL} target="_blank" rel="noopener" data-reveal>
-        <span class="team-logo">
-          <Image src={teamBranco} alt="Logo Team Branco" widths={[280, 560]} sizes="240px" loading="lazy" />
-        </span>
-        <span class="team-copy">
-          <span class="eyebrow">Faccio parte di</span>
-          <span class="team-title">Team Branco</span>
-          <span class="team-text">Scopri tutti i miei servizi sulla mia pagina del Team.</span>
-        </span>
-        <span class="door-go team-go">Vai a Team Branco <b><ArrowIcon size={22} /></b></span>
-      </a>
+      <figure class="polaroid c-polaroid" data-reveal>
+        <Image src={insiemePhoto} alt="Irene e Luna sdraiate insieme sul pavimento" widths={[370, 740]} sizes="370px" loading="lazy" />
+        <figcaption>ti aspettiamo!</figcaption>
+      </figure>
     </div>
   </section>
 </Base>

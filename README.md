@@ -1,7 +1,8 @@
 # Ire & Luna's Life
 
-Sito di **Irene Bellapianta**, educatrice cinofila certificata APNEC, e di Luna, la sua
-Australian Cattle Dog. Sostituisce il vecchio WordPress su
+Sito di **Irene Bellapianta**, fotografa di cani in Lombardia ed educatrice cinofila certificata
+APNEC, e di Luna, la sua Australian Cattle Dog. Al centro ci sono portfolio e shooting; intorno, il
+birdwatching e le consulenze cinofile. Sostituisce il vecchio WordPress su
 [ireandlunaslife.it](https://ireandlunaslife.it). Costruito con **Astro** (TypeScript),
 statico, pensato prima per il telefono.
 
@@ -39,10 +40,13 @@ npm run assets     # rigenera favicon + comprime le foto di public/assets
 
 | URL | Cosa c'è |
 |---|---|
-| `/` | Hero, i tre servizi, chi siamo, l'approccio, come iniziamo, la bacheca di Luna, blog, Team Branco |
-| `/chi-sono` | La storia di Irene (Rocky → Luna → diploma APNEC), il diploma, Instagram |
+| `/` | Hero, la bacheca di foto, gli shooting, chi siamo, i tre mondi (cani, foto, uccelli), come funziona, blog |
+| `/portfolio` | La striscia di Luna, il ritratto da vicino, "dietro lo scatto" e le foto dei clienti (quando ci sono) |
+| `/shooting` | I quattro shooting, come funziona, le regole sul set, il preventivo, le domande |
+| `/birdwatching` | Le stagioni, le regole in natura, cinque posti in Lombardia, le foto (quando ci sono) |
 | `/consulenze` | Educazione, Alimentazione (con il Google Form), Dog-sitting |
-| `/blog`, `/blog/<slug>` | Il blog (Markdown in `src/content/articoli/`) |
+| `/chi-sono` | La storia di Irene (Rocky → Luna → diploma APNEC → obiettivo), il diploma, Instagram |
+| `/blog`, `/blog/<slug>` | Il blog (Markdown in `src/content/articoli/`), con filtri e ricerca |
 | `/contatti` | Modulo "Scrivimi" in tre passi + tutti i canali |
 
 Gli URL del vecchio WordPress restano validi: `/chi-sono`, `/consulenze`, `/blog`,
@@ -53,21 +57,38 @@ reindirizzano (`redirects` in `astro.config.mjs`).
 
 ```
 src/
-  config.ts              # ⭐ contatti, link social, Team Branco, WhatsApp (vuoto), stile titoli
+  config.ts              # ⭐ contatti, link social, WhatsApp (vuoto), stile titoli
   lib/seo.ts             # default SEO + JSON-LD (Person/LocalBusiness/breadcrumb)
   layouts/Base.astro     # <head>: meta/OG, JSON-LD, font, ClientRouter
-  components/            # Header, Footer, Sticker, Ticker, ArticleCard, icone…
+  components/            # Header, Footer, Sticker, Ticker, ArticleCard, PhotoGrid, icone…
+  components/portfolio.ts # ⭐ le cartelle di src/assets/portfolio diventano gallerie
   scripts/site.ts        # nav, modulo "Scrivimi", ricerca blog, sticky CTA…
   scripts/motion.ts      # ⭐ animazioni GSAP + Lenis (API ad attributi: vedi l'intestazione)
-  pages/                 # index, chi-sono, consulenze, contatti, blog, 404, rss
+  pages/                 # index, portfolio, shooting, birdwatching, consulenze, chi-sono, contatti, blog, 404, rss
   content/articoli/*.md  # articoli del blog
   styles/                # brand.css (design system), site.css, sections.css, motion.css…
-  assets/                # foto (ottimizzate al build), sticker, font
+  assets/                # foto (ottimizzate al build), portfolio/, sticker, illustrazioni, font
 public/assets/           # favicon, anteprime social, foto degli articoli (vedi il README lì)
 legacy/                  # archivio del vecchio WordPress
 tools/legacy-scrape/     # lo script che ha creato l'archivio
 server/, netlify/        # invio dei form via AWS SES (Docker o Netlify Function)
 ```
+
+## Aggiungere foto al portfolio
+
+Carica i file in `src/assets/portfolio/<cartella>/` e rifai il build: la galleria si compone da sola.
+
+| Cartella | Dove compaiono le foto |
+|---|---|
+| `ritratti/`, `in-azione/`, `a-sei-zampe/`, `passeggiate/`, `feste/` | `/portfolio`, con un filtro per cartella |
+| `birdwatching/` | `/birdwatching` |
+
+- **Il nome del file è la didascalia** e il testo alternativo: `birba-corre-nel-prato.jpg` diventa
+  «Birba corre nel prato». Un numero davanti (`01-…`) serve solo all'ordine. Con il nome della
+  macchina fotografica (`IMG_1234.jpg`) la didascalia non compare.
+- Formati: jpg, png, webp. Le foto **HEIC** dell'iPhone vanno prima convertite in jpg.
+- Una cartella vuota non si vede; una cartella nuova diventa una nuova categoria.
+- `src/assets/birdwatching.jpg`, se c'è, prende il posto del disegno nell'hero di `/birdwatching`.
 
 ## Aggiungere un articolo
 
@@ -77,7 +98,7 @@ Crea `src/content/articoli/mio-articolo.md` (il nome file è lo slug):
 ---
 title: "Titolo dell'articolo"
 date: 2026-06-01
-category: "Educazione"   # Educazione | Alimentazione | Dog-sitting | Racconti
+category: "Fotografia"   # Fotografia | Birdwatching | Educazione | Alimentazione | Dog-sitting | Racconti
 excerpt: "Riassunto breve mostrato nelle card."
 coverAlt: "Descrizione della copertina"
 featured: false
@@ -86,7 +107,9 @@ featured: false
 Corpo dell'articolo in **Markdown**.
 ```
 
-La copertina si collega da sola se carichi `public/assets/articolo-mio-articolo.jpg`.
+La copertina si collega da sola se carichi `public/assets/articolo-mio-articolo.jpg`. Gli articoli
+di categoria Birdwatching compaiono anche in `/birdwatching`. Con `featured: true` (uno solo)
+l'articolo apre il blog e la sezione blog della home.
 
 ## Contatti e WhatsApp
 
@@ -145,7 +168,10 @@ primo uso) e salva in `src/assets/stickers/`. Nelle pagine:
 
 ## Da completare
 
+- **Foto**: quelle degli shooting e degli uccelli (vedi "Aggiungere foto al portfolio"). Oggi il
+  portfolio mostra solo Luna e `/birdwatching` usa disegni.
+- **Prezzi degli shooting**: oggi la pagina promette un preventivo scritto prima di fissare la data.
 - **Numero WhatsApp** (se Irene vuole usarlo): `WA_NUMBER` in `src/config.ts`.
 - **AWS SES**: dominio, sandbox, utente IAM, `.env`.
-- **Altri articoli** per il blog (oggi c'è quello migrato dal vecchio sito).
+- **Rilettura di Irene**: testi di portfolio, shooting e birdwatching.
 - **Verifica Search Console**: `GOOGLE_SITE_VERIFICATION` in `src/lib/seo.ts`.

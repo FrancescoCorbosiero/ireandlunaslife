@@ -1,5 +1,5 @@
 ---
-import { SITE_NAME, SITE_TAGLINE, WA_LINK, HAS_WA, IG_URL, IG_HANDLE, TEAM_BRANCO_URL } from '../config';
+import { SITE_NAME, SITE_TAGLINE, WA_LINK, HAS_WA, IG_URL, IG_HANDLE } from '../config';
 import WhatsAppIcon from './WhatsAppIcon.astro';
 import InstagramIcon from './InstagramIcon.astro';
 import ArrowIcon from './ArrowIcon.astro';
@@ -11,15 +11,16 @@ const { active } = Astro.props;
 
 // Su desktop la barra tiene solo le voci corte: "Home" è il logo e
 // "Contatti" è il bottone a destra (l'azione principale, sempre in vista).
-// Nel menu mobile compaiono tutte (mobile: true = solo lì). Team Branco è
-// una pillola con il bordo: si nota, ma non compete con il bottone.
-const nav = [
+// Nel menu mobile compaiono tutte (mobile: true = solo lì).
+const nav: { href: string; label: string; key: string; mobile?: boolean; external?: boolean }[] = [
   { href: '/', label: 'Home', key: 'home', mobile: true },
-  { href: '/chi-sono', label: 'Chi sono', key: 'chi-sono' },
+  { href: '/portfolio', label: 'Portfolio', key: 'portfolio' },
+  { href: '/shooting', label: 'Shooting', key: 'shooting' },
+  { href: '/birdwatching', label: 'Birdwatching', key: 'birdwatching' },
   { href: '/consulenze', label: 'Consulenze', key: 'consulenze' },
+  { href: '/chi-sono', label: 'Chi sono', key: 'chi-sono' },
   { href: '/blog', label: 'Blog', key: 'blog' },
   { href: '/contatti', label: 'Contatti', key: 'contatti', mobile: true },
-  { href: TEAM_BRANCO_URL, label: 'Team Branco', key: 'team', work: true, external: true },
 ];
 ---
 <header class="site-header">
@@ -39,7 +40,7 @@ const nav = [
           <a
             href={item.href}
             style={`--i:${i}`}
-            class:list={[{ 'nav-work': item.work, 'nav-mobile': item.mobile, active: active === item.key }]}
+            class:list={[{ 'nav-mobile': item.mobile, active: active === item.key }]}
             aria-current={active === item.key ? 'page' : undefined}
             {...(item.external ? { target: '_blank', rel: 'noopener' } : {})}
           >
@@ -49,8 +50,8 @@ const nav = [
       }
       <!-- Solo nel menu mobile: le azioni in fondo al foglio. -->
       <div class="nav-foot">
-        <a class="btn btn-dark" href="/contatti#scrivimi">
-          Prenota una consulenza <ArrowIcon size={15} />
+        <a class="btn btn-dark" href="/contatti?servizio=shooting#scrivimi">
+          Prenota uno shooting <ArrowIcon size={15} />
         </a>
         {
           HAS_WA && (

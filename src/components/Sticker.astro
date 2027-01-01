@@ -14,15 +14,17 @@ interface Props {
   /** Rotazione di riposo in gradi. */
   rotate?: number;
   eager?: boolean;
+  /** Ritocchi di posizione per la singola pagina (si sommano a --rot e --w). */
+  style?: string;
   class?: string;
   [attr: string]: unknown;
 }
-const { src, alt = '', width = 240, rotate = 0, eager = false, class: className, ...rest } = Astro.props;
+const { src, alt = '', width = 240, rotate = 0, eager = false, style = '', class: className, ...rest } = Astro.props;
 const widths = [width, width * 2].map((w) => Math.min(Math.round(w), src.width));
 ---
 <span
   class:list={['stk', className]}
-  style={`--rot:${rotate}deg; --w:${width}px;`}
+  style={`--rot:${rotate}deg; --w:${width}px; ${style}`.trim()}
   aria-hidden={alt ? undefined : 'true'}
   {...rest}
 >

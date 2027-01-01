@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" preserveAspectRatio="xMidYMid slice">
+  <!-- Il canneto: airone cenerino tra le canne, illustrazione in palette per la pagina Birdwatching. -->
+  <rect width="800" height="800" fill="#ffe1cc"/>
+  <circle cx="530" cy="270" r="150" fill="#ffc43d"/>
+  <path d="M0 430C90 370 170 400 250 372C350 336 430 396 520 384C620 370 700 332 800 372V560H0Z" fill="#8fd3cd"/>
+  <path d="M0 476C120 436 240 470 360 452C500 432 640 470 800 440V600H0Z" fill="#2f9c9a"/>
+  <rect y="520" width="800" height="280" fill="#145a5c"/>
+  <g stroke="#ffc43d" stroke-width="9" stroke-linecap="round"><path d="M448 556h164M486 590h110M430 624h90M540 624h66M500 660h70"/></g>
+  <g stroke="#8fd3cd" stroke-opacity=".55" stroke-width="6" stroke-linecap="round"><path d="M150 570h90M268 612h60M96 650h120M250 700h150M620 700h110M470 742h130M664 566h70"/></g>
+  <g fill="none" stroke="#211a1c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M196 196q22-22 38 2q20-22 42-4M288 150q18-18 31 2q16-18 34-3M244 252q14-14 24 2q13-14 27-2"/></g>
+  <!-- airone -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M452 560V690M492 556L500 690" fill="none" stroke="#211a1c" stroke-width="10"/>
+    <path d="M392 470C420 420 520 430 604 548C560 590 430 590 392 470Z" fill="#d3f1ec"/>
+    <path d="M440 462C500 452 560 500 604 548C548 556 470 536 440 462Z" fill="#7fb9b6"/>
+    <path d="M500 500C540 516 574 534 604 548C560 566 520 556 486 532Z" fill="#211a1c"/>
+    <path d="M418 500C352 462 444 392 392 324" fill="none" stroke="#fff5ec" stroke-width="34"/>
+    <path d="M404 486C366 452 428 398 398 346" fill="none" stroke="#211a1c" stroke-width="5" stroke-dasharray="2 15"/>
+    <path d="M364 312C366 288 396 280 420 294C434 304 430 326 412 332C388 338 364 332 364 312Z" fill="#fff5ec"/>
+    <path d="M384 296C410 286 436 302 492 348C452 334 420 326 392 312Z" fill="#211a1c"/>
+    <path d="M372 302L258 330Q252 333 260 336L372 328Z" fill="#ff7d68"/>
+    <circle cx="384" cy="310" r="5.5" fill="#211a1c"/>
+  </g>
+  <!-- canne -->
+  <g fill="none" stroke="#0a1d1f" stroke-width="10" stroke-linecap="round">
+    <path d="M80 800C84 640 70 520 96 380M140 800C136 660 150 560 138 450M196 800C204 700 190 620 214 520M34 800C40 700 24 600 40 480M700 800C704 660 690 540 716 420M752 800C746 680 768 560 752 480M650 800C644 720 660 660 646 590"/>
+    
+  </g>
+  <g fill="#0a1d1f"><path d="M88 640C104 560 150 520 186 436C178 530 138 590 92 680Z"/><path d="M140 690C128 620 88 580 52 524C66 600 104 650 138 730Z"/><path d="M198 720C214 660 246 630 276 570C268 640 238 690 202 752Z"/><path d="M704 660C696 590 654 548 616 480C626 566 664 620 702 704Z"/><path d="M754 700C760 640 788 604 806 552V640C796 670 776 700 756 740Z"/></g>
+  <g fill="#4a2747"><rect x="82" y="318" width="26" height="96" rx="13" transform="rotate(6 95 366)"/><rect x="125" y="396" width="24" height="84" rx="12"/><rect x="204" y="470" width="22" height="76" rx="11" transform="rotate(8 215 508)"/><rect x="28" y="428" width="24" height="84" rx="12" transform="rotate(4 40 470)"/><rect x="704" y="356" width="26" height="96" rx="13" transform="rotate(7 717 404)"/><rect x="740" y="424" width="24" height="84" rx="12" transform="rotate(-5 752 466)"/></g>
+</svg>
