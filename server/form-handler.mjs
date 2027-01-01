@@ -11,7 +11,7 @@
    "Scrivimi"; con il numero diventa la rete di sicurezza del flusso WhatsApp.
 
    Variabili d'ambiente (vedi .env.example):
-     AWS_REGION              regione SES, es. eu-south-1 / eu-west-1
+     AWS_REGION              regione SES, es. eu-north-1
      AWS_ACCESS_KEY_ID       credenziali IAM con il solo permesso ses:SendEmail
      AWS_SECRET_ACCESS_KEY   (oppure un ruolo, se gira su AWS)
      SES_FROM                mittente VERIFICATO in SES, es. "Sito Ire & Luna <sito@ireandlunaslife.it>"
