@@ -10,7 +10,7 @@ export const SITE = 'https://ireandlunaslife.it';
 /** Brand */
 export const SITE_NAME = "Ire & Luna's Life";
 export const OWNER_NAME = 'Irene Bellapianta';
-export const SITE_TAGLINE = 'Educatrice cinofila & nutrizione';
+export const SITE_TAGLINE = 'Fotografa di cani & educatrice cinofila';
 
 /** Contatti reali (cablati ovunque) */
 export const EMAIL = 'irene.bp00@gmail.com';
